@@ -1,3 +1,4 @@
+<!-- index.html -->
 <!DOCTYPE html>
 <html lang="ru" data-theme="dark">
 <head>
@@ -12,10 +13,7 @@
 
 <header class="app-header">
   <div class="header-inner">
-    <div class="brand">
-      <div class="brand-mark">◎</div>
-      <span class="brand-name">AimSync</span>
-    </div>
+    <div class="brand"><div class="brand-mark">◎</div><div class="brand-name">AimSync</div></div>
     <nav class="header-nav">
       <button class="tab-btn active" data-tab="converter" data-i18n="tabConverter"></button>
       <button class="tab-btn" data-tab="guide" data-i18n="tabGuide"></button>
@@ -28,34 +26,33 @@
         <button class="lang-btn" data-lang="en">EN</button>
       </div>
       <button class="icon-btn" id="theme-toggle">🌙</button>
-      <button class="icon-btn hints-btn on" id="hints-toggle">💡 <span data-i18n="hints"></span> <span class="hints-state" id="hints-state"></span></button>
+      <button class="icon-btn hints-btn on" id="hints-toggle">💡 <span data-i18n="hints"></span><span class="hints-state" id="hints-state"></span></button>
     </div>
   </div>
 </header>
 
-<!-- CONVERTER -->
-<div class="tab-content active" id="tab-converter">
+<div id="tab-converter" class="tab-content active">
   <div class="wrap">
     <div class="page-hero">
       <div class="kicker" data-i18n="kicker"></div>
       <div class="title-row">
-        <div>
-          <h1 data-i18n="pageTitle"></h1>
-          <p class="subtitle" data-i18n="pageSubtitle"></p>
-        </div>
-        <button class="btn btn-ghost btn-sm" id="save-preset-btn">+ <span data-i18n="savePreset"></span></button>
+        <h1 data-i18n="pageTitle"></h1>
+        <button class="btn btn-ghost" id="save-preset-btn">+ <span data-i18n="savePreset"></span></button>
       </div>
+      <p class="subtitle" data-i18n="pageSubtitle"></p>
     </div>
+
     <div class="presets-bar" id="presets-list"></div>
 
-    <div class="panel">
+    <section class="panel">
       <div class="panel-head">
-        <span class="panel-title" data-i18n="generalSettings"></span>
+        <h2 class="panel-title" data-i18n="generalSettings"></h2>
         <span class="panel-note" data-i18n="generalNote"></span>
       </div>
       <div class="general-grid">
         <div class="g-col">
-          <span class="col-label"><span data-i18n="transferMethod"></span><button class="help-btn" data-help="methods">i</button></span>
+          <label class="col-label"><span data-i18n="transferMethod"></span>
+            <button class="help-btn" data-help="methods">i</button></label>
           <div class="seg">
             <input type="radio" name="main-method" id="m-360" value="360"><label for="m-360">360° Distance</label>
             <input type="radio" name="main-method" id="m-md0" value="md0"><label for="m-md0">MD 0%</label>
@@ -65,213 +62,183 @@
             <input type="radio" name="main-method" id="m-source" value="source"><label for="m-source" data-i18n="methodSource"></label>
             <input type="radio" name="main-method" id="m-custom" value="customMdv"><label for="m-custom" data-i18n="methodCustom"></label>
           </div>
-          <div class="hint" id="source-method-note" style="display:none"></div>
-          <div class="fgroup" id="custom-mdv-row" style="display:none">
-            <label data-i18n="customMdvPercent"></label>
-            <input type="number" id="main-mdv-percent" value="100" min="0" max="500" step="1">
-            <span class="hint" data-i18n="customMdvHint"></span>
+          <div class="fov-row" id="custom-mdv-row" style="display:none">
+            <label class="col-hint" data-i18n="customMdvPercent"></label>
+            <input type="number" id="main-mdv-percent" value="100" min="0" max="500" step="1" style="width:86px">
+            <span class="col-hint" data-i18n="customMdvHint"></span>
           </div>
+          <span class="col-hint" id="source-method-note" style="display:none"></span>
         </div>
         <div class="g-col">
-          <span class="col-label"><span data-i18n="monitorType"></span><button class="help-btn" data-help="monitor">i</button></span>
+          <label class="col-label"><span data-i18n="monitorType"></span>
+            <button class="help-btn" data-help="monitor">i</button></label>
           <div class="monitor-fixed">16:9</div>
           <span class="col-hint" data-i18n="monitorNote"></span>
         </div>
         <div class="g-col">
-          <span class="col-label"><span data-i18n="fovSyncTitle"></span><button class="help-btn" data-help="fovsync">i</button>
-            <label class="switch"><input type="checkbox" id="toggle-sync-fov"><span class="slider"></span></label>
+          <label class="col-label"><span data-i18n="fovSyncTitle"></span>
+            <button class="help-btn" data-help="fovsync">i</button>
             <span class="chip off" id="fov-chip"></span>
-          </span>
+            <label class="switch" style="margin-left:auto"><input type="checkbox" id="toggle-sync-fov"><span class="slider"></span></label>
+          </label>
           <div class="fov-row">
             <div class="fov-modes" id="fov-modes">
-              <span class="fov-mode"><input type="radio" name="fov-sync-mode" id="fm-fov" value="fov_sync" checked><label for="fm-fov">FOV Sync</label></span>
-              <span class="fov-mode"><input type="radio" name="fov-sync-mode" id="fm-view" value="sync_view"><label for="fm-view" data-i18n="fovSourceMode"></label></span>
+              <div class="fov-mode"><input type="radio" name="fov-sync-mode" id="fm-fov" value="fov_sync" checked><label for="fm-fov">FOV Sync</label></div>
+              <div class="fov-mode"><input type="radio" name="fov-sync-mode" id="fm-view" value="sync_view"><label for="fm-view" data-i18n="fovSourceMode"></label></div>
             </div>
             <div class="target-row" id="target-row">
               <label data-i18n="targetFov"></label>
-              <input type="number" id="target-hfov" value="103" min="60" max="135" step="1">
-              <span class="unit">°</span>
+              <input type="number" id="target-hfov" value="103" min="60" max="135" step="1"><span class="unit">°</span>
             </div>
           </div>
           <span class="col-hint" id="fov-mode-note"></span>
         </div>
       </div>
-    </div>
+    </section>
 
-    <div class="section">
+    <section class="section">
       <div class="section-head">
-        <div>
-          <div class="section-title" data-i18n="gamesTitle"></div>
-          <div class="section-sub" data-i18n="gamesSub"></div>
-        </div>
-        <button class="btn btn-ghost btn-sm" id="add-game-btn">+ <span data-i18n="addGame"></span></button>
+        <div><h2 class="section-title" data-i18n="gamesTitle"></h2>
+          <p class="section-sub" data-i18n="gamesSub"></p></div>
+        <button class="btn btn-primary" id="add-game-btn">+ <span data-i18n="addGame"></span></button>
       </div>
+      <div class="stale-banner" id="stale-banner"></div>
       <div class="hscroll" id="games-scroll"><div class="cards" id="games-grid"></div></div>
-    </div>
+    </section>
 
-    <div class="section">
+    <section class="section">
       <div class="section-head">
-        <div>
-          <div class="section-title" data-i18n="addonsTitle"></div>
-          <div class="section-sub" data-i18n="addonsSub"></div>
-        </div>
+        <h2 class="section-title" data-i18n="addonsTitle"></h2>
+        <span class="section-sub" data-i18n="addonsSub"></span>
       </div>
       <div class="addons">
         <div class="addon" id="axis-addon">
           <div class="addon-head">
-            <div>
-              <div class="addon-title"><span data-i18n="axisTitle"></span><button class="help-btn" data-help="axis">i</button></div>
-              <div class="addon-desc" data-i18n="axisDesc"></div>
-            </div>
+            <div><div class="addon-title"><span data-i18n="axisTitle"></span><button class="help-btn" data-help="axis">i</button></div>
+              <div class="addon-desc" data-i18n="axisDesc"></div></div>
             <label class="switch"><input type="checkbox" id="toggle-axis"><span class="slider"></span></label>
           </div>
-          <div class="addon-body" id="axis-body">
-            <div class="hscroll"><div class="cards" id="axis-grid"></div></div>
-          </div>
+          <div class="addon-body" id="axis-body"><div class="hscroll"><div class="cards" id="axis-grid"></div></div></div>
         </div>
+
         <div class="addon" id="scopes-addon">
           <div class="addon-head">
-            <div>
-              <div class="addon-title"><span data-i18n="scopesTitle"></span><button class="help-btn" data-help="scopes">i</button></div>
-              <div class="addon-desc" data-i18n="scopesDesc"></div>
-            </div>
+            <div><div class="addon-title"><span data-i18n="scopesTitle"></span><button class="help-btn" data-help="scopes">i</button></div>
+              <div class="addon-desc" data-i18n="scopesDesc"></div></div>
             <label class="switch"><input type="checkbox" id="toggle-scopes"><span class="slider"></span></label>
           </div>
-          <div class="addon-body" id="scopes-body">
-            <div class="hscroll"><div class="cards" id="scopes-grid"></div></div>
-          </div>
+          <div class="addon-body" id="scopes-body"><div class="hscroll"><div class="cards" id="scopes-grid"></div></div></div>
         </div>
+
         <div class="addon" id="dpi-addon">
           <div class="addon-head">
-            <div>
-              <div class="addon-title"><span data-i18n="dpiTitle"></span><button class="help-btn" data-help="dpi">i</button></div>
-              <div class="addon-desc" data-i18n="dpiDesc"></div>
-            </div>
+            <div><div class="addon-title"><span data-i18n="dpiTitle"></span><button class="help-btn" data-help="dpi">i</button></div>
+              <div class="addon-desc" data-i18n="dpiDesc"></div></div>
             <label class="switch"><input type="checkbox" id="toggle-dpi"><span class="slider"></span></label>
           </div>
           <div class="addon-body" id="dpi-body">
+            <div class="dpi-source-bar"><span data-i18n="dpiSourceOnly"></span><b id="dpi-source-name">—</b></div>
             <div class="dpi-grid">
-              <div class="fgroup"><label data-i18n="dpiGame"></label><select id="dpi-target-select"></select></div>
-              <div class="fgroup"><label data-i18n="currentDpi"></label><input type="number" id="current-dpi" min="100" max="25600"></div>
-              <div class="fgroup"><label data-i18n="currentSens"></label><input type="number" id="current-sens" step="any"></div>
-              <div class="fgroup"><label data-i18n="newDpi"></label><input type="number" id="new-dpi" min="100" max="25600" placeholder="1600"></div>
+              <div class="fgroup"><label data-i18n="currentDpi"></label><input type="number" id="current-dpi" readonly></div>
+              <div class="fgroup"><label data-i18n="currentSens"></label><input type="text" id="current-sens"></div>
+              <div class="fgroup"><label data-i18n="newDpi"></label><input type="number" id="new-dpi" min="100" max="25600" step="1" placeholder="1600"></div>
             </div>
-            <div class="dpi-result">
-              <div class="l" data-i18n="newSensExact"></div>
-              <div class="v" id="dpi-result-value">--</div>
-            </div>
-            <div class="dpi-acc accbox">
+            <div class="dpi-result"><div class="l" data-i18n="newSensExact"></div><div class="v" id="dpi-result-value">--</div></div>
+            <div class="accbox dpi-acc">
               <div class="acc-line"><span class="lbl" data-i18n="rounded"></span><span class="v" id="dpi-rounded">--</span></div>
               <div class="acc-line"><span class="lbl" data-i18n="accuracy"></span><span class="v" id="dpi-accuracy">--</span></div>
               <div class="acc-line"><span class="lbl" data-i18n="cmDiff"></span><span class="v" id="dpi-cmdiff">--</span></div>
             </div>
-            <div style="margin-top:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
-              <button class="btn btn-primary btn-sm" id="dpi-transfer-btn" disabled data-i18n="dpiTransfer"></button>
-              <span class="hint" id="dpi-note"></span>
-            </div>
+            <div class="hint" id="dpi-note" style="margin-top:10px"></div>
+            <button class="btn btn-primary" id="dpi-transfer-btn" style="margin-top:12px" disabled data-i18n="dpiTransfer"></button>
           </div>
         </div>
+
         <div class="addon" id="export-addon">
           <div class="addon-head">
-            <div>
-              <div class="addon-title"><span data-i18n="exportTitle"></span><button class="help-btn" data-help="export">i</button></div>
-              <div class="addon-desc" data-i18n="exportDesc"></div>
-            </div>
+            <div><div class="addon-title"><span data-i18n="exportTitle"></span><button class="help-btn" data-help="export">i</button></div>
+              <div class="addon-desc" data-i18n="exportDesc"></div></div>
             <label class="switch"><input type="checkbox" id="toggle-export"><span class="slider"></span></label>
           </div>
-          <div class="addon-body" id="export-body">
-            <div class="hscroll"><div class="cards" id="export-grid"></div></div>
-          </div>
+          <div class="addon-body" id="export-body"><div class="hscroll"><div class="cards" id="export-grid"></div></div></div>
         </div>
       </div>
-    </div>
+    </section>
 
-    <div class="stale-banner" id="stale-banner"></div>
-    <div class="actions">
+    <section class="actions">
       <div class="actions-info">
         <div class="actions-title" data-i18n="readyTitle"></div>
         <div class="actions-sub" data-i18n="readySub"></div>
       </div>
       <div class="actions-btns">
-        <button class="btn btn-primary btn-lg" id="convert-btn" data-i18n="sync"></button>
-        <button class="btn btn-ghost" id="save-config-btn" disabled data-i18n="saveToConfig"></button>
-        <button class="btn btn-ghost" id="reset-btn" data-i18n="reset"></button>
+        <button class="btn btn-primary btn-lg" id="convert-btn"><span data-i18n="sync"></span><span>→</span></button>
+        <button class="btn btn-ghost btn-lg" id="save-config-btn" data-i18n="saveToConfig"></button>
       </div>
       <div class="actions-foot">
-        <span data-i18n="enterHint"></span><span>·</span><span data-i18n="delHint"></span>
+        <span data-i18n="enterHint"></span><span>·</span><span data-i18n="delHint"></span><span>·</span>
+        <button class="btn-link" id="reset-btn" data-i18n="reset"></button>
       </div>
-    </div>
+    </section>
   </div>
 </div>
 
-<!-- GUIDE -->
-<div class="tab-content" id="tab-guide">
-  <div class="wrap doc-layout">
-    <aside class="doc-toc" id="guide-toc"></aside>
-    <div class="doc" id="guide-doc"></div>
-  </div>
-</div>
+<div id="tab-guide" class="tab-content"><div class="wrap doc-layout">
+  <aside class="doc-toc" id="guide-toc"></aside><div class="panel doc" id="guide-doc"></div></div></div>
+<div id="tab-theory" class="tab-content"><div class="wrap doc-layout">
+  <aside class="doc-toc" id="theory-toc"></aside><div class="panel doc" id="theory-doc"></div></div></div>
 
-<!-- THEORY -->
-<div class="tab-content" id="tab-theory">
-  <div class="wrap doc-layout">
-    <aside class="doc-toc" id="theory-toc"></aside>
-    <div class="doc" id="theory-doc"></div>
-  </div>
-</div>
-
-<!-- CONFIGS -->
-<div class="tab-content" id="tab-configs">
+<div id="tab-configs" class="tab-content">
   <div class="wrap">
     <div class="page-hero">
       <div class="kicker" data-i18n="cfgKicker"></div>
-      <h1 data-i18n="cfgTitle"></h1>
+      <div class="title-row"><h1 data-i18n="cfgTitle"></h1></div>
       <p class="subtitle" data-i18n="cfgSub"></p>
     </div>
     <div class="chips" id="cfg-cats"></div>
     <div class="cfg-controls">
-      <input type="text" id="cfg-search" placeholder="">
+      <input type="text" id="cfg-search">
       <select id="cfg-game-filter"></select>
       <select id="cfg-sort"></select>
     </div>
     <div class="cfg-grid" id="cfg-grid"></div>
+    <div style="height:36px"></div>
   </div>
 </div>
 
-<footer class="app-footer">
-  <div class="footer-inner">
-    <span>AimSync · <span data-i18n="footerTag"></span></span>
-    <div class="footer-links">
-      <a class="footer-link" href="https://discord.gg/mfWySw5FY" target="_blank" rel="noopener">Discord</a>
-      <a class="footer-link" href="https://boosty.to/skarrr" target="_blank" rel="noopener">Boosty</a>
-    </div>
-  </div>
-</footer>
-
-<!-- IMPORT MODAL -->
 <div class="modal" id="import-modal">
   <div class="modal-box">
-    <div class="modal-head"><h3 data-i18n="importConfig"></h3><button class="modal-x" id="import-close"></button></div>
-    <textarea id="import-textarea" rows="6"></textarea>
-    <input type="file" id="import-file" accept=".txt,.cfg,.json,.ini">
+    <div class="modal-head"><h3 data-i18n="importConfig"></h3><button class="modal-x" id="import-close">✕</button></div>
+    <textarea id="import-textarea" rows="6" placeholder="sensitivity 1.0&#10;dpi 800&#10;fov 90&#10;1920x1080&#10;fullscreen"></textarea>
+    <input type="file" id="import-file" accept=".txt,.cfg,.ini">
     <div class="import-preview" id="import-preview"></div>
     <div class="modal-actions">
-      <button class="btn btn-ghost btn-sm" id="import-cancel" data-i18n="cancel"></button>
-      <button class="btn btn-ghost btn-sm" id="import-parse" data-i18n="parse"></button>
-      <button class="btn btn-primary btn-sm" id="import-apply" style="display:none" data-i18n="apply"></button>
+      <button class="btn btn-ghost" id="import-cancel" data-i18n="cancel"></button>
+      <button class="btn btn-ghost" id="import-parse" data-i18n="parse"></button>
+      <button class="btn btn-primary" id="import-apply" data-i18n="apply" style="display:none"></button>
     </div>
   </div>
 </div>
 
-<!-- HELP POP -->
 <div class="help-pop" id="help-pop">
   <div class="help-pop-title" id="help-pop-title"></div>
   <button class="btn btn-ghost btn-sm" id="help-go-guide">📖 <span data-i18n="tabGuide"></span></button>
   <button class="btn btn-ghost btn-sm" id="help-go-theory">📚 <span data-i18n="tabTheory"></span></button>
 </div>
 
-<!-- TOAST -->
 <div class="toast" id="toast"><span id="toast-text"></span><button id="toast-close">✕</button></div>
+
+<footer class="app-footer">
+  <div class="footer-inner">
+    <span>AimSync · <span data-i18n="footerTag"></span></span>
+    <div class="footer-links">
+      <button class="footer-link" data-soon="discord">Discord</button>
+      <button class="footer-link" data-soon="telegram">Telegram</button>
+      <button class="footer-link" data-soon="boosty">Boosty</button>
+      <button class="footer-link gold" data-soon="pro">⭐ PRO</button>
+      <button class="footer-link" data-soon="referral">🎁 <span data-i18n="referral"></span></button>
+    </div>
+  </div>
+</footer>
 
 <script src="engine.js"></script>
 </body>
