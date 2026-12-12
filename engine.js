@@ -12,19 +12,20 @@ transferMethod:"Метод переноса чувствительности",me
 customMdvPercent:"MDV, % (0–500)",customMdvHint:"Более 100% — точка за пределами экрана.",
 monitorType:"Тип монитора",monitorNote:"В этой версии поддерживается только 16:9.",
 fovSyncTitle:"Синхронизация FOV",targetFov:"Целевой H-FOV",enabled:"Включена",disabled:"Выключена",fovSourceMode:"FOV источника",
-fovNoteFov:"Подбор под целевой H-FOV. Разрешение меняет только CS2; остальные игры доводят цель ползунком FOV. Источник не изменяется.",
-fovNoteView:"Подбор Real H/V-FOV целей под фактический обзор источника. Игры без рычагов остаются пассивными и показывают честную точность.",
+fovNoteFov:"Сначала ползунок FOV при 16:9. Допуск 1°. Если промах больше — подключается разрешение. Источник не изменяется.",
+fovNoteView:"Цель — реальный H-FOV источника. Порядок подбора тот же: ползунок, затем разрешение.",
 gamesTitle:"Игры и настройки",gamesSub:"Источник, опорное состояние FOV Sync и целевые игры",addGame:"Добавить игру",
 addonsTitle:"Дополнительные настройки",addonsSub:"Открой нужный раздел",
 axisTitle:"Синхронизация осей",axisDesc:"Вертикальная чувствительность · метод основного переноса",
 scopesTitle:"Синхронизация прицелов",scopesDesc:"ADS и прицелы · метод основного переноса",
 scopesDisabled360:"Недоступно при 360° Distance",
-dpiTitle:"Калькулятор DPI",dpiDesc:"Пересчёт DPI мыши · только для источника",
-dpiGame:"Игра",currentDpi:"Текущий DPI",currentSens:"Текущая чувствительность",newDpi:"Новый DPI",
+dpiTitle:"Калькулятор DPI",dpiDesc:"Пересчёт при смене DPI · только источник",
+dpiSourceOnly:"Калькулятор работает только с источником:",
+currentDpi:"Текущий DPI",currentSens:"Текущая чувствительность",newDpi:"Новый DPI",
 newSensExact:"Новая чувствительность (точная)",rounded:"Округлённая",accuracy:"Точность",cmDiff:"Разница см/360",
 dpiTransfer:"Перенести в источник",dpiIdle:"Введи новый DPI — пересчёт идёт от см/360 источника.",
-dpiSourceOnly:"Калькулятор работает только для источника: правки целей могли бы сломать перенос.",
-dpiNeedSync:"Сначала синхронизируй — у цели ещё нет рассчитанной базы.",dpiTransferred:"Значение перенесено в карточку источника",
+dpiNeedSource:"У источника должны быть заполнены чувствительность, DPI и FOV.",
+dpiTransferred:"Значение перенесено в источник",
 exportTitle:"Экспорт конфигурации",exportDesc:"Готовые конфиги после сохранения",
 exportEmpty:"Нажми «Синхронизировать», затем «Сохранить в конфиг».",exportShow:"Показать конфиг",exportHide:"Скрыть конфиг",
 readyTitle:"Всё готово к синхронизации",readySub:"Результаты появятся в каждой карточке после расчёта.",
@@ -34,20 +35,19 @@ selectGame:"Игра",sensitivity:"Чувствительность",result:"Р�
 resMode:"Тип отображения",resolution:"Разрешение",finalRes:"Итоговое разрешение",fov:"Внутриигровой FOV",finalFov:"Итоговый FOV",
 bb:"Чёрные полосы",fullscreen:"Полноэкранный режим",stretched:"Stretched",
 cm360:"см/360°",inch360:"дюймы/360°",visibleFov:"Видимый FOV",realH:"Real H-FOV",realV:"Real V-FOV",
-transferAcc:"Точность переноса чувствительности",fovAcc:"Точность синхронизации FOV",hAcc:"Точность H-FOV",vAcc:"Точность V-FOV",
-syncAcc:"Точность синхронизации",scopeH:"H-FOV",scopeV:"V-FOV",scopeCm:"см/360",
+sensAcc:"Точность переноса чувствительности",fovSyncAcc:"Точность синхронизации FOV",
 lever:"Чем достигается цель",
+leverAlready:"ничем — обзор уже совпадает с целью",
+leverFov:"ползунком FOV, разрешение остаётся 16:9",
 leverResolution:"разрешением — выбери качество ниже",
-leverFov:"ползунком FOV — разрешение остаётся твоим",
 leverBoth:"ползунком FOV и разрешением — выбери качество ниже",
-leverAlready:"геометрия уже совпадает с целью",
-leverLocked:"ничем: в Black Bars обзор зафиксирован",
-leverImpossible:"недостижимо: у игры нет рычага под эту цель",
-leverSource:"источник не изменяется",leverOff:"участие в FOV Sync выключено",
+leverApprox:"ближайшее достижимое значение",
+leverLocked:"ползунком FOV — в Black Bars разрешение не влияет на обзор",
+leverNoRes:"ползунком FOV — разрешение в этой игре не меняет обзор",
+autoStretched:"Режим автоматически переключён на Stretched: в полноэкранном режиме Valorant обзор не меняется.",
+deviation:"Отклонение H",
 apexLaunchNote:"Чтобы разрешения работали корректно, введите в параметр запуска:",
-apexCatalog:"Каталог разрешений Apex",apexBandNote:"Показана выборка; вручную можно вписать любое допустимое целое.",
 apexResErr:"Apex: разрешение вне проверенных правил.",
-apexFamBand:"1440–1920 × 1080",apexFamLadder:"Лестница 4:3 · шаг 4×3",apexFamNative:"Из списка игры",
 importConfig:"Импорт конфига ↗",cancel:"Отмена",parse:"Распознать",apply:"Применить",importPreview:"Распознанные значения:",
 importFailed:"Не удалось распознать значения.",copied:"Скопировано",convDone:"Синхронизация завершена",configSaved:"Конфиг сохранён",
 presetSaved:"Пресет сохранён",presetLoaded:"Пресет загружен",presetDeleted:"Пресет удалён",resetDone:"Настройки сброшены",
@@ -60,17 +60,16 @@ rangeDpi:"Допустимый целочисленный DPI при текущ�
 errSens:"чувствительность должна быть в диапазоне",errDpi:"DPI должен быть 100–25600",errFov:"FOV вне диапазона игры",
 errRes:"разрешение должно быть целыми числами больше нуля",
 pubgResErr:"PUBG: только точные 16:9 или 16:10.",bbResErr:"Black Bars: разрешение не может быть шире монитора 16:9.",
-valStretchErr:"Stretched: 1.45 ≤ ширина/высота ≤ 16:9.",customMdvErr:"Введите MDV от 0 до 500%.",
-sourceMethodErr:"Метод источника доступен для CS2, Valorant и PUBG.",
-syncViewSrcErr:"Sync View: источник — CS2 Fullscreen, Valorant Fullscreen/Stretched, PUBG Fullscreen 16:9/16:10 или Apex Fullscreen.",
-syncViewTgtErr:"Sync View: у источника нет проверенной модели FOV.",
+valStretchErr:"Stretched: 1.45 ≤ ширина/высота ≤ 16:9.",valFullErr:"Полноэкранный Valorant: только разрешения 16:9.",
+customMdvErr:"Введите MDV от 0 до 500%.",sourceMethodErr:"Метод источника доступен для CS2, Valorant и PUBG.",
 noCandidate:"Не найдено допустимое разрешение для подбора геометрии.",
 axisNoSetting:"В игре нет отдельной настройки вертикали",axisSetting:"Настройка",axisValue:"Верт. чувствительность",
 axisUnavailable:"Для этих настроек расчёт недоступен.",axisNotVerified:"Настройка в игре есть, расчёт для этой игры не выполняется.",
 scopeNotVerified:"Расчёт прицелов для этой игры пока не проверен.",scopeNoGeom:"Расчёт прицелов для этой геометрии недоступен.",
 scopeShared:"У этих прицелов общая настройка. Выбери, под какой прицел считать — применить все сразу нельзя.",
 scopeRounded:"Округлено до шага игры.",scopeClamped:"Идеал вне диапазона — показана ближайшая граница.",
-valRoundNote:"Округление до 0.001 по шагу меню.",scopeChosen:"Применён",scopeChoose:"Выбрать",
+valRoundNote:"Округление до 0.001 по шагу меню.",apexRoundNote:"Множитель округлён до шага 0.01.",
+scopeChosen:"Применён",scopeChoose:"Выбрать",
 available:"Доступна",unavailable:"Недоступна",notCalculated:"Не рассчитывается",
 lockOn:"Участвует в FOV Sync",lockOff:"Не участвует в FOV Sync",afterCalc:"После расчёта",
 footerTag:"Конвертер игровых настроек",referral:"Реферальная система",soon:"Скоро будет доступно",
@@ -93,19 +92,20 @@ transferMethod:"Sensitivity transfer method",methodSource:"Source method",method
 customMdvPercent:"MDV, % (0–500)",customMdvHint:"Above 100% matches a point beyond the screen.",
 monitorType:"Monitor type",monitorNote:"Only 16:9 is supported in this version.",
 fovSyncTitle:"FOV synchronization",targetFov:"Target H-FOV",enabled:"Enabled",disabled:"Disabled",fovSourceMode:"Source FOV",
-fovNoteFov:"Matches the target H-FOV. Only CS2 moves resolution; every other game reaches the target with its FOV slider. The source is never changed.",
-fovNoteView:"Matches targets' Real H/V-FOV to the source's actual view. Games without a lever stay passive and report honest accuracy.",
+fovNoteFov:"FOV slider first at 16:9, tolerance 1°. If the miss is larger, resolution joins in. The source is never changed.",
+fovNoteView:"The goal is the source's real H-FOV. Same order: slider first, then resolution.",
 gamesTitle:"Games & settings",gamesSub:"Source, FOV Sync reference state and target games",addGame:"Add game",
 addonsTitle:"Additional settings",addonsSub:"Open the section you need",
 axisTitle:"Axis sync",axisDesc:"Vertical sensitivity · main transfer method",
 scopesTitle:"Scope sync",scopesDesc:"ADS and scopes · main transfer method",
 scopesDisabled360:"Unavailable with 360° Distance",
-dpiTitle:"DPI calculator",dpiDesc:"DPI recalculation · source only",
-dpiGame:"Game",currentDpi:"Current DPI",currentSens:"Current sensitivity",newDpi:"New DPI",
+dpiTitle:"DPI calculator",dpiDesc:"Recalculate when changing DPI · source only",
+dpiSourceOnly:"The calculator works with the source only:",
+currentDpi:"Current DPI",currentSens:"Current sensitivity",newDpi:"New DPI",
 newSensExact:"New sensitivity (exact)",rounded:"Rounded",accuracy:"Accuracy",cmDiff:"cm/360 difference",
-dpiTransfer:"Transfer to source",dpiIdle:"Enter a new DPI — the calculation starts from the source cm/360.",
-dpiSourceOnly:"The calculator works for the source only: editing targets could break the transfer.",
-dpiNeedSync:"Synchronize first — this target has no calculated baseline yet.",dpiTransferred:"Value transferred to the source card",
+dpiTransfer:"Transfer to source",dpiIdle:"Enter a new DPI — the calculation starts from the source's cm/360.",
+dpiNeedSource:"The source needs sensitivity, DPI and FOV filled in.",
+dpiTransferred:"Value transferred to the source",
 exportTitle:"Export configuration",exportDesc:"Ready configs after saving",
 exportEmpty:"Press “Synchronize”, then “Save to config”.",exportShow:"Show config",exportHide:"Hide config",
 readyTitle:"Ready to synchronize",readySub:"Results will appear in each card after calculation.",
@@ -115,20 +115,19 @@ selectGame:"Game",sensitivity:"Sensitivity",result:"Sensitivity result",dpi:"Mou
 resMode:"Display mode",resolution:"Resolution",finalRes:"Final resolution",fov:"In-game FOV",finalFov:"Final FOV",
 bb:"Black Bars",fullscreen:"Fullscreen",stretched:"Stretched",
 cm360:"cm/360°",inch360:"inch/360°",visibleFov:"Visible FOV",realH:"Real H-FOV",realV:"Real V-FOV",
-transferAcc:"Sensitivity transfer accuracy",fovAcc:"FOV sync accuracy",hAcc:"H-FOV accuracy",vAcc:"V-FOV accuracy",
-syncAcc:"Sync accuracy",scopeH:"H-FOV",scopeV:"V-FOV",scopeCm:"cm/360",
+sensAcc:"Sensitivity transfer accuracy",fovSyncAcc:"FOV sync accuracy",
 lever:"How the target is reached",
+leverAlready:"by nothing — the view already matches",
+leverFov:"by the FOV slider, resolution stays 16:9",
 leverResolution:"by resolution — pick a quality below",
-leverFov:"by the FOV slider — your resolution stays",
 leverBoth:"by the FOV slider and resolution — pick a quality below",
-leverAlready:"geometry already matches the target",
-leverLocked:"by nothing: Black Bars lock the view",
-leverImpossible:"unreachable: the game has no lever for this target",
-leverSource:"the source is never changed",leverOff:"FOV Sync participation is off",
+leverApprox:"closest achievable value",
+leverLocked:"by the FOV slider — Black Bars resolution does not change the view",
+leverNoRes:"by the FOV slider — resolution does not change the view in this game",
+autoStretched:"Display mode switched to Stretched automatically: Valorant fullscreen does not change the view.",
+deviation:"H deviation",
 apexLaunchNote:"For resolutions to work correctly, enter this launch option:",
-apexCatalog:"Apex resolution catalog",apexBandNote:"A sample is shown; any valid integer can be typed manually.",
 apexResErr:"Apex: resolution is outside the verified rules.",
-apexFamBand:"1440–1920 × 1080",apexFamLadder:"4:3 ladder · step 4×3",apexFamNative:"From the game list",
 importConfig:"Import config ↗",cancel:"Cancel",parse:"Parse",apply:"Apply",importPreview:"Recognized values:",
 importFailed:"Could not recognize any values.",copied:"Copied",convDone:"Synchronization complete",configSaved:"Config saved",
 presetSaved:"Preset saved",presetLoaded:"Preset loaded",presetDeleted:"Preset deleted",resetDone:"Settings reset",
@@ -141,17 +140,16 @@ rangeDpi:"Supported integer DPI for this geometry: ",rangeNoDpi:"No suitable DPI
 errSens:"sensitivity must be within range",errDpi:"DPI must be 100–25600",errFov:"FOV outside the game's range",
 errRes:"resolution must be positive integers",
 pubgResErr:"PUBG: exact 16:9 or 16:10 only.",bbResErr:"Black Bars: resolution cannot be wider than a 16:9 monitor.",
-valStretchErr:"Stretched: 1.45 ≤ width/height ≤ 16:9.",customMdvErr:"Enter MDV between 0 and 500%.",
-sourceMethodErr:"Source method is available for CS2, Valorant and PUBG.",
-syncViewSrcErr:"Sync View: source must be CS2 Fullscreen, Valorant Fullscreen/Stretched, PUBG Fullscreen 16:9/16:10 or Apex Fullscreen.",
-syncViewTgtErr:"Sync View: the source has no verified FOV model.",
+valStretchErr:"Stretched: 1.45 ≤ width/height ≤ 16:9.",valFullErr:"Valorant fullscreen: 16:9 resolutions only.",
+customMdvErr:"Enter MDV between 0 and 500%.",sourceMethodErr:"Source method is available for CS2, Valorant and PUBG.",
 noCandidate:"No valid resolution candidate found for geometry matching.",
 axisNoSetting:"This game has no separate vertical setting",axisSetting:"Setting",axisValue:"Vertical sensitivity",
 axisUnavailable:"Calculation unavailable for these settings.",axisNotVerified:"The setting exists in game; calculation is not performed for this game.",
 scopeNotVerified:"Scope calculation for this game is not verified yet.",scopeNoGeom:"Scope calculation unavailable for this geometry.",
 scopeShared:"These scopes share one setting. Choose which scope to solve for — they cannot all be applied at once.",
 scopeRounded:"Rounded to the game's step.",scopeClamped:"Ideal outside range — nearest limit shown.",
-valRoundNote:"Rounded to the 0.001 menu step.",scopeChosen:"Applied",scopeChoose:"Choose",
+valRoundNote:"Rounded to the 0.001 menu step.",apexRoundNote:"Multiplier rounded to the 0.01 step.",
+scopeChosen:"Applied",scopeChoose:"Choose",
 available:"Available",unavailable:"Unavailable",notCalculated:"Not calculated",
 lockOn:"Participates in FOV Sync",lockOff:"Excluded from FOV Sync",afterCalc:"After calculation",
 footerTag:"Game settings converter",referral:"Referral system",soon:"Coming soon",
@@ -169,11 +167,11 @@ let lang='ru';
 const t=k=>(T[lang][k]??T.ru[k]??k);
 const tt=(ru,en)=>lang==='en'?en:ru;
 
-/* ═════════ РЕЕСТР ИГР ═════════ */
-const MON=16/9;
+/* ═════════ ИГРЫ ═════════ */
+const MON=16/9, FOV_TOL=1.0;
 const GAMES={
   cs2:{name:"CS2",minFov:90,maxFov:90,defaultFov:90,fixed:true,dec:6,step:.000001,range:[.0001,100],
-    resAffects:true,rule:'any',modes:['black_bars','fullscreen'],rawInput:true,sharedScope:true,
+    resAffects:true,rule:'any',modes:['black_bars','fullscreen'],sharedScope:true,
     axis:{exists:true,verified:true,path:"Console → sensitivity_y_scale",min:.1,max:2,step:.000001,dec:6},
     scopes:[
       {id:"aug_sg553",name:"AUG / SG 553",mag:"1×",baseH43:45},
@@ -182,16 +180,16 @@ const GAMES={
       {id:"g3_ssg_scar",name:"G3SG1 / SSG 08 / SCAR-20",mag:"1×",baseH43:40},
       {id:"g3_ssg_scar_zoom",name:"G3SG1 / SSG 08 / SCAR-20 — 2nd zoom",mag:"2×",baseH43:15}]},
   valorant:{name:"Valorant",minFov:103,maxFov:103,defaultFov:103,fixed:true,dec:3,step:.001,range:[.01,10],
-    resAffects:true,rule:'stretched',modes:['black_bars','fullscreen','gpu_scaling'],rawInput:true,sharedScope:true,
+    resAffects:true,rule:'valorant',modes:['black_bars','fullscreen','gpu_scaling'],sharedScope:true,
     axis:{exists:false},scopes:null},
   pubg:{name:"PUBG",minFov:80,maxFov:103,defaultFov:90,fixed:false,dec:0,step:1,range:[0,100],
-    resAffects:true,rule:'pubg',modes:['black_bars','fullscreen'],rawInput:true,sharedScope:false,
+    resAffects:true,rule:'pubg',modes:['black_bars','fullscreen'],sharedScope:false,
     axis:{exists:true,verified:true,path:"Settings → Control → Vertical Sensitivity",min:0,max:2,step:.01,dec:2},scopes:null},
   apex:{name:"Apex Legends",minFov:70,maxFov:110,defaultFov:90,fixed:false,dec:2,step:.01,range:[.1,20],
-    resAffects:true,rule:'apex',modes:['fullscreen'],rawInput:true,sharedScope:true,
+    resAffects:true,rule:'apex',modes:['black_bars','fullscreen'],sharedScope:false,
     launch:'+mat_letterbox_aspect_min 1.0',axis:{exists:false},scopes:null},
   rust:{name:"Rust",minFov:70,maxFov:90,defaultFov:90,fixed:false,dec:3,step:.001,range:[.001,10],
-    resAffects:false,rule:'any',modes:['black_bars','fullscreen'],rawInput:false,sharedScope:true,
+    resAffects:false,rule:'any',modes:['black_bars','fullscreen'],sharedScope:true,
     axis:{exists:true,verified:false,path:"Console → input.sensitivity.vertical",min:.1,max:2,step:.001,dec:3},scopes:null}
 };
 const DEF={
@@ -211,10 +209,15 @@ const VAL_SCOPES=[
 const PUBG_SCOPES=[{id:'red-dot',name:'Red Dot / 1×',mag:'1×',h:70},{id:'2x',name:'2×',mag:'2×',h:40},
   {id:'3x',name:'3×',mag:'3×',h:26.6667},{id:'4x',name:'4×',mag:'4×',h:19},{id:'6x',name:'6×',mag:'6×',h:13.3333},
   {id:'8x',name:'8×',mag:'8×',h:10},{id:'15x',name:'15×',mag:'15×',h:6.6667}];
-const scopeClosed=k=>['apex','rust'].includes(k);
-const scopeList=g=>g.key==='cs2'?GAMES.cs2.scopes:g.key==='valorant'?VAL_SCOPES:g.key==='pubg'?PUBG_SCOPES:[];
+const APEX_SCOPES=[{id:'holo',name:'1× Holo / Reflex',mag:'1×',zoom:1},
+  {id:'bruiser',name:'2× Bruiser',mag:'2×',zoom:2},{id:'ranger',name:'3× Ranger',mag:'3×',zoom:3},
+  {id:'4x',name:'4× Sniper',mag:'4×',zoom:4},{id:'6x',name:'6× Sniper',mag:'6×',zoom:6},
+  {id:'8x',name:'8× Sniper',mag:'8×',zoom:8},{id:'10x',name:'10× Digital',mag:'10×',zoom:10}];
+const scopeClosed=k=>k==='rust';
+const scopeList=g=>g.key==='cs2'?GAMES.cs2.scopes:g.key==='valorant'?VAL_SCOPES:
+  g.key==='pubg'?PUBG_SCOPES:g.key==='apex'?APEX_SCOPES:[];
 
-/* ═════════ ПРАВИЛА РАЗРЕШЕНИЙ APEX ═════════ */
+/* ═════════ APEX: ПРАВИЛА РАЗРЕШЕНИЙ (внутренние, каталог не показывается) ═════════ */
 const APEX_RULES={
   band:{h:1080,minW:1440,maxW:1920},
   ladder:{minK:288,maxK:360},
@@ -240,9 +243,7 @@ function apexCatalog(){
   APEX_CAT=[...map.values()].sort((a,b)=>a.px-b.px);
   return APEX_CAT;
 }
-const APEX_QUICK=[[1920,1080],[1440,1080],[1280,960],[1152,864],[1680,1050]];
-const STD169=[[1280,720],[1920,1080],[2560,1440],[3840,2160]];
-const STD_PUBG=[[1280,720],[1920,1080],[2560,1440],[3840,2160],[1728,1080],[2560,1600]];
+const APEX_QUICK=[[1920,1080],[1728,1080],[1600,1024],[1440,1080],[1280,960]];
 
 /* ═════════ МАТЕМАТИКА ═════════ */
 const rad=d=>d*Math.PI/180, deg=r=>r*180/Math.PI;
@@ -254,7 +255,7 @@ const M={
     if(!g)return MON;
     const d=GAMES[g.key];
     if(!d.resAffects)return MON;
-    if(d.rule==='stretched')return g.resolutionMode==='gpu_scaling'?this.renderAspect(g):MON;
+    if(g.key==='valorant')return g.resolutionMode==='gpu_scaling'?this.renderAspect(g):MON;
     return g.resolutionMode==='black_bars'?MON:this.renderAspect(g);
   },
   aspectAffects(g){
@@ -277,25 +278,14 @@ const M={
     if(g.resolutionMode==='black_bars'&&GAMES[g.key].resAffects)return this.realFov(g.key,g.fov,this.renderAspect(g));
     return real;
   },
-  /* Аспект, при котором реальный H равен цели. Без неверного ограничения ползунком. */
   aspectForH(key,target){
-    const d=DEF[key].fov,tgt=Number(target);
-    if(!Number.isFinite(tgt)||tgt<=0||tgt>=180)return null;
-    if(d.model==='h43fixed'){
-      const V=this.realFov(key,d.value,d.base).v;
-      const a=Math.tan(rad(tgt)/2)/Math.tan(rad(V)/2);
-      return Number.isFinite(a)&&a>0?a:null;
-    }
-    if(d.model==='h169fixed'){
-      if(tgt>=d.value-1e-9)return MON;
-      const a=Math.tan(rad(tgt)/2)/0.75;
-      return Number.isFinite(a)&&a>0?a:null;
-    }
+    if(key==='cs2')return Math.tan(rad(target)/2)/.75;
+    if(key==='valorant')return Math.tan(rad(Math.min(target,103))/2)/.75;
     return null;
   },
   cm360(key,s,dpi,fov){
     const m=DEF[key].sens,S=Number(s),D=Number(dpi),F=Number(fov);
-    if(!Number.isFinite(S)||!Number.isFinite(D)||D<=0||S<0||(S===0&&key!=='pubg'))return 0;
+    if(!Number.isFinite(S)||!Number.isFinite(D)||D<=0||S<0||(S===0&&m.model!=='pubg'))return 0;
     if(m.model==='yaw')return 914.4/(S*D*m.yaw);
     if(m.model==='pubg')return m.K*Math.pow(m.b,25-S)/(D*F/m.ref);
     return 609600/(S*D*F);
@@ -335,7 +325,7 @@ const MM={
   }
 };
 
-/* ═════════ ФОРМАТ: ПОЛНЫЕ ЦИФРЫ ═════════ */
+/* ═════════ ФОРМАТ ═════════ */
 function num(v){const n=Number(v);if(!Number.isFinite(n))return '--';return Object.is(n,-0)?'0':String(n);}
 const fov=v=>Number.isFinite(Number(v))?num(v)+'°':'--°';
 const acc=v=>(v===null||v===undefined||v===''||!Number.isFinite(Number(v)))?'--%':num(Math.min(100,Math.max(0,Number(v))))+'%';
@@ -381,14 +371,18 @@ function rangeMessage(g){
 
 /* ═════════ ГЕОМЕТРИЯ ═════════ */
 const pubgResOk=(w,h)=>Number.isInteger(w)&&Number.isInteger(h)&&w>0&&h>0&&(9*w===16*h||10*w===16*h);
+const is169=(w,h)=>Number.isInteger(w)&&Number.isInteger(h)&&w>0&&h>0&&9*w===16*h;
 const valStretchOk=(w,h)=>Number.isInteger(w)&&Number.isInteger(h)&&w>0&&h>0&&w<=16384&&h<=16384&&20*w>=29*h&&9*w<=16*h;
 function geomError(g,w=g.resW,h=g.resH){
   if(!Number.isInteger(w)||!Number.isInteger(h)||!(w>0)||!(h>0))return t('errRes');
   const rule=GAMES[g.key].rule;
   if(rule==='pubg'&&!pubgResOk(w,h))return t('pubgResErr');
-  if(rule==='apex'&&!apexFamily(w,h))return t('apexResErr');
+  if(rule==='apex'&&g.resolutionMode!=='black_bars'&&!apexFamily(w,h))return t('apexResErr');
+  if(rule==='valorant'){
+    if(g.resolutionMode==='gpu_scaling'){if(!valStretchOk(w,h))return t('valStretchErr');}
+    else if(!is169(w,h))return t('valFullErr');
+  }
   if(g.key==='cs2'&&g.resolutionMode==='black_bars'&&w/h>MON+1e-12)return t('bbResErr');
-  if(rule==='stretched'&&g.resolutionMode==='gpu_scaling'&&!valStretchOk(w,h))return t('valStretchErr');
   return '';
 }
 function resolutionAllowed(g,w,h){
@@ -396,7 +390,7 @@ function resolutionAllowed(g,w,h){
   return !geomError(g,w,h);
 }
 const splitScopeHV=g=>Math.abs(M.renderAspect(g)-MON)>=1e-9&&g.resolutionMode!=='black_bars'&&
-  !(GAMES[g.key].rule==='stretched'&&g.resolutionMode!=='gpu_scaling');
+  !(g.key==='valorant'&&g.resolutionMode!=='gpu_scaling')&&g.key!=='rust';
 
 /* ═════════ СОСТОЯНИЕ ═════════ */
 let games=[],ref=null,maxGames=10;
@@ -417,10 +411,9 @@ const uid=()=>'g'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 function newGame(key){
   const d=GAMES[key];
   return{id:uid(),key,sens:games.length===0?1:null,dpi:800,resW:1920,resH:1080,fov:d.defaultFov,
-    resolutionMode:d.modes.includes('fullscreen')?'fullscreen':d.modes[0],
-    participates:true,rawInput:d.rawInput,windowsSpeed:'6',
-    idealCm:null,idealSens:null,actualCm:null,transferAcc:null,fovAcc:null,hAcc:null,vAcc:null,issue:null,
-    goalH:null,goalV:null,options:[],resolved:false,dirty:true,calDirty:true,scopeDirty:true,quality:null,lever:null,
+    resolutionMode:'fullscreen',participates:true,windowsSpeed:'6',
+    idealCm:null,idealSens:null,actualCm:null,sensAcc:null,fovH:null,fovV:null,issue:null,
+    options:[],resolved:false,dirty:true,calDirty:true,scopeDirty:true,quality:null,plan:null,
     axisIdeal:null,axisScale:null,axisAcc:null,scopeCalcs:{},chosenScope:null,exportOpen:false};
 }
 const isRef=g=>g===ref;
@@ -438,8 +431,8 @@ function roleOf(g){
 function cloneRef(){
   const m=games[0];
   ref=m?{...m,id:'ref-'+m.id,originalSourceId:m.id,sens:null,idealCm:null,idealSens:null,actualCm:null,
-    transferAcc:null,fovAcc:null,hAcc:null,vAcc:null,issue:null,goalH:null,goalV:null,options:[],resolved:false,
-    dirty:true,calDirty:true,scopeDirty:true,quality:null,lever:null,
+    sensAcc:null,fovH:null,fovV:null,issue:null,options:[],resolved:false,
+    dirty:true,calDirty:true,scopeDirty:true,quality:null,plan:null,
     axisIdeal:null,axisScale:null,axisAcc:null,scopeCalcs:{},chosenScope:null,exportOpen:false,
     fov:GAMES[m.key].defaultFov}:null;
   refReady=false;
@@ -448,7 +441,7 @@ const geoReady=g=>hasConverted&&!g.dirty;
 const resultReady=g=>geoReady(g)&&!g.issue;
 const calReady=(g,scope=false)=>hasConverted&&!g.calDirty&&(!scope||(!g.scopeDirty&&!g.issue))&&(!isRef(g)||refReady);
 
-/* ═════════ КЛАССЫ КАЧЕСТВА: 7 ПОЛОС × 3 ═════════ */
+/* ═════════ КЛАССЫ КАЧЕСТВА ═════════ */
 const FHD=1920*1080,K2=2560*1440,QHD=3200*1800,K4=3840*2160,K5=5120*2880,K8=7680*4320;
 const BANDS=[
   {k:'fhd',min:1000000,max:FHD},{k:'2k',min:FHD+1,max:K2},{k:'qhd',min:K2+1,max:QHD},
@@ -464,74 +457,48 @@ function zonesOf(band){
   const c1=band.min+Math.floor(span/3),c2=band.min+Math.floor(span*2/3);
   return{low:{min:band.min,max:c1},medium:{min:c1+1,max:c2},high:{min:c2+1,max:band.max}};
 }
-function pickFov(g,target,aspect){
-  const f=DEF[g.key].fov;
-  if(f.value!==undefined)return f.value;
-  if(f.model==='apex43'){
-    let best=f.min,err=Infinity;
-    for(let v=f.min;v<=f.max;v++){const e=Math.abs(M.realFov(g.key,v,aspect).h-target);if(e<err){err=e;best=v;}}
-    return best;
+const STD=[[1280,720],[1920,1080],[2560,1440],[3840,2160]];
+
+/* ═════════ FOV SYNC: ПОЛЗУНОК → РАЗРЕШЕНИЕ ═════════ */
+function sliderSolve(key,goal,aspect){
+  const d=GAMES[key];
+  let best=d.defaultFov,err=Infinity;
+  for(let f=d.minFov;f<=d.maxFov;f++){
+    const e=Math.abs(M.realFov(key,f,aspect).h-goal);
+    if(e<err-1e-12){err=e;best=f;}
   }
-  if(f.model==='vertical')return Math.round(Math.max(f.min,Math.min(f.max,M.vFromH(target,aspect))));
-  return Math.round(Math.max(f.min,Math.min(f.max,target)));
+  return{fov:best,err,real:M.realFov(key,best,aspect)};
 }
-function leverOf(g,target){
-  if(g===games[0])return 'source';
-  if(fovOn()&&!g.participates&&!isRef(g))return 'off';
-  const goal=Number.isFinite(Number(target))?Number(target):M.fovOf(games[0]||g).h;
-  const fixed=GAMES[g.key].fixed, affects=M.aspectAffects(g);
-  if(g.resolutionMode==='black_bars'){
-    if(!fixed)return 'fov';
-    return Math.abs(M.fovOf(g).h-goal)<1e-6?'already':'locked';
+function aspectSeedsFor(g,goal){
+  const seeds=[];
+  const add=v=>{const a=Number(v);if(Number.isFinite(a)&&a>0&&!seeds.some(s=>Math.abs(s-a)<=1e-6))seeds.push(a);};
+  const ia=M.aspectForH(g.key,goal);
+  if(g.key==='valorant')add(Math.max(1.45,Math.min(MON,ia||MON)));
+  else if(ia>0)add(ia);
+  if(!seeds.length){
+    if(games[0]?.resW>0)add(games[0].resW/games[0].resH);
+    if(g.resW>0)add(g.resW/g.resH);
+    [4/3,16/10,16/9].forEach(add);
   }
-  if(!affects){
-    if(!fixed)return 'fov';
-    return Math.abs(M.fovOf(g).h-goal)<1e-6?'already':'impossible';
-  }
-  if(fixed)return g.key==='valorant'?(Math.abs(103-goal)<1e-6?'already':'impossible'):'resolution';
-  return 'fov';
+  return seeds;
 }
-/* Генератор 7×3 — только для CS2, где разрешение единственный рычаг. */
-function generateResolutions(game,target,srcPx,goal=null){
-  const tgt=Number(goal?goal.h:target);
-  if(!Number.isFinite(tgt)||!M.aspectAffects(game))return{selected:null,options:[]};
-  const fixed=GAMES[game.key].fixed;
+function jointSearch(g,goal,srcPx){
+  const key=g.key, fixed=GAMES[key].fixed;
   const srcRef=Number(srcPx)>0?Number(srcPx):FHD;
   const maxPx=BANDS[BANDS.length-1].max;
-  const catalog=GAMES[game.key].rule==='apex'?apexCatalog():null;
-  const seeds=[];
-  const addSeed=v=>{const a=Number(v);if(Number.isFinite(a)&&a>0&&!seeds.some(s=>Math.abs(s-a)<=1e-6))seeds.push(a);};
-  if(catalog||GAMES[game.key].rule!=='pubg'){
-    if(fixed){
-      const ia=M.aspectForH(game.key,tgt);
-      if(game.key==='valorant'&&ia&&ia<1.45)return{selected:null,options:[]};
-      if(ia>0)addSeed(game.key==='valorant'?Math.min(MON,ia):ia);
-    }else{
-      if(games[0]?.resW>0)addSeed(games[0].resW/games[0].resH);
-      if(game.resW>0)addSeed(game.resW/game.resH);
-      [4/3,16/10,16/9].forEach(addSeed);
-    }
-  }
+  const catalog=key==='apex'?apexCatalog():null;
+  const seeds=catalog||key==='pubg'?[]:aspectSeedsFor(g,goal);
   const cache=new Map();
-  const infoFor=(w,h)=>{
-    const key=w+'x'+h;
-    if(cache.has(key))return cache.get(key);
-    const aspect=M.transferAspect({...game,resW:w,resH:h});
-    const f=fixed?DEF[game.key].fov.value:pickFov(game,tgt,aspect);
-    const out={fov:f,aspect,real:M.realFov(game.key,f,aspect)};
-    cache.set(key,out);
+  const solveAt=(w,h)=>{
+    const ck=w+'x'+h;
+    if(cache.has(ck))return cache.get(ck);
+    const aspect=M.transferAspect({...g,resW:w,resH:h});
+    const s=sliderSolve(key,goal,aspect);
+    const out={fov:s.fov,err:s.err,aspect,real:s.real};
+    cache.set(ck,out);
     return out;
   };
   const options=[];
-  const better=(a,b)=>{
-    if(a.err<b.err-1e-12)return true;
-    if(Math.abs(a.err-b.err)>1e-12)return false;
-    if(a.tierDist<b.tierDist)return true;
-    if(Math.abs(a.tierDist-b.tierDist)>0.5)return false;
-    if(a.qErr<b.qErr)return true;
-    if(a.qErr!==b.qErr)return false;
-    return a.px<b.px;
-  };
   BANDS.forEach(band=>{
     const zones=zonesOf(band);
     TIERS.forEach(tier=>{
@@ -539,19 +506,19 @@ function generateResolutions(game,target,srcPx,goal=null){
       const mid=(zone.min+zone.max)/2;
       let best=null;const seen=new Set();
       const consider=(w,h)=>{
-        if(!resolutionAllowed(game,w,h))return;
+        if(!resolutionAllowed(g,w,h))return;
         const px=w*h;if(px<zone.min||px>zone.max||px>maxPx)return;
-        const key=w+'x'+h;if(seen.has(key))return;seen.add(key);
-        const info=infoFor(w,h);
-        if(!info.real)return;
-        const hE=Math.abs(info.real.h-tgt),vE=goal?Math.abs(info.real.v-goal.v):0;
-        const c={w,h,fov:info.fov,aspect:info.aspect,realH:info.real.h,realV:info.real.v,px,
-          band:band.k,tier,err:goal?Math.max(hE,vE)*1e6+hE+vE:hE,hErr:hE,vErr:vE,
-          qErr:Math.abs(px-srcRef),tierDist:Math.abs(px-mid),viewMatch:!!goal,gameKey:game.key};
-        if(!best||better(c,best))best=c;
+        const ck=w+'x'+h;if(seen.has(ck))return;seen.add(ck);
+        const s=solveAt(w,h);
+        const c={w,h,fov:s.fov,aspect:s.aspect,realH:s.real.h,realV:s.real.v,px,
+          band:band.k,tier,err:s.err,qErr:Math.abs(px-srcRef),tierDist:Math.abs(px-mid),gameKey:key};
+        if(!best||c.err<best.err-1e-12||
+          (Math.abs(c.err-best.err)<=1e-12&&c.tierDist<best.tierDist)||
+          (Math.abs(c.err-best.err)<=1e-12&&Math.abs(c.tierDist-best.tierDist)<=.5&&c.qErr<best.qErr))best=c;
       };
-      if(catalog){catalog.forEach(r=>{if(r.px>=zone.min&&r.px<=zone.max)consider(r.w,r.h);});}
-      else if(GAMES[game.key].rule==='pubg'){
+      if(catalog){
+        catalog.forEach(r=>{if(r.px>=zone.min&&r.px<=zone.max)consider(r.w,r.h);});
+      }else if(key==='pubg'){
         for(const den of[9,10]){
           const kMin=Math.max(1,Math.ceil(Math.sqrt(zone.min/(16*den)))-1);
           const kMax=Math.ceil(Math.sqrt(zone.max/(16*den)))+1;
@@ -571,30 +538,23 @@ function generateResolutions(game,target,srcPx,goal=null){
       if(best)options.push(best);
     });
   });
-  if(!options.length)return{selected:null,options:[]};
-  const selected=options.slice().sort((a,b)=>
-    Math.abs(a.px-srcRef)-Math.abs(b.px-srcRef)||a.err-b.err||a.px-b.px)[0];
+  if(!options.length)return null;
+  const minErr=Math.min(...options.map(o=>o.err));
+  const fit=options.filter(o=>o.err<=minErr+1e-6);
+  const selected=(fit.length?fit:options).slice().sort((a,b)=>a.qErr-b.qErr||a.err-b.err||a.px-b.px)[0];
   options.forEach(o=>{o.recommended=o===selected;});
   return{selected,options};
 }
-/* Стандартные списки: Valorant 16:9, PUBG 16:9/16:10. Рекомендация — ближе к источнику. */
-function standardOptions(g,srcPx,fovValue){
-  const list=g.key==='pubg'?STD_PUBG:STD169;
-  const srcRef=Number(srcPx)>0?Number(srcPx):FHD;
-  const options=list.map(([w,h])=>{
-    const aspect=g.key==='valorant'?MON:w/h;
-    const real=M.realFov(g.key,fovValue,g.key==='valorant'?MON:aspect);
-    return{w,h,fov:fovValue,aspect,realH:real.h,realV:real.v,px:w*h,band:bandOf(w*h),tier:null,
-      err:0,qErr:Math.abs(w*h-srcRef),viewMatch:false,gameKey:g.key,standard:true};
-  }).filter(o=>g.key!=='pubg'||pubgResOk(o.w,o.h));
-  const selected=options.slice().sort((a,b)=>a.qErr-b.qErr)[0]||null;
-  options.forEach(o=>{o.recommended=o===selected;});
-  return{selected,options};
+function currentGoalH(){
+  if(!fovOn())return null;
+  if(fovMode()==='sync_view'){const s=games[0];return s?Number(M.fovOf(s).h):null;}
+  const v=Number($('target-hfov').value);
+  return Number.isFinite(v)&&v>=60&&v<=135?v:null;
 }
 function qualityContext(g){
   const s=games[0];
   return JSON.stringify({key:g.key,mode:g.resolutionMode,part:g.participates,sync:fovOn(),mode2:fovMode(),
-    goal:currentGoal(),method:method(),opts:methodOpts(),
+    goal:currentGoalH(),method:method(),opts:methodOpts(),
     src:s?[s.id,s.key,s.resolutionMode,s.resW,s.resH,s.fov]:null});
 }
 function rememberQuality(g){g.quality={w:g.resW,h:g.resH,fov:g.fov,ctx:qualityContext(g)};}
@@ -606,58 +566,39 @@ function retainQuality(g,result){
   if(!o){g.quality=null;return result;}
   return{...result,selected:o};
 }
-function currentGoal(){
-  if(!fovOn())return null;
-  if(fovMode()==='sync_view'){const s=games[0];return s?Number(M.fovOf(s).h):null;}
-  const v=Number($('target-hfov').value);
-  return Number.isFinite(v)&&v>=60&&v<=135?v:null;
-}
-function goalsFor(g,target,mode,srcReal){
-  if(mode==='sync_view'&&srcReal)return{h:srcReal.h,v:srcReal.v};
-  const aspect=M.transferAspect(g);
-  const d=DEF[g.key].fov;
-  const h=d.value!==undefined?Math.min(target,d.value):target;
-  return{h:target,v:M.vFromH(h,aspect)};
-}
-function resolveTarget(g,target,srcPx){
-  const lever=leverOf(g,target);
-  g.lever=lever;
-  if(g.key==='valorant'){
-    g.resolutionMode='fullscreen';
-    const std=standardOptions(g,srcPx,103);
-    const sel=std.selected;
-    if(sel){g.resW=sel.w;g.resH=sel.h;}
-    return{fov:103,resW:g.resW,resH:g.resH,options:std.options,real:M.realFov('valorant',103,MON),lever};
+/* Правило: ползунок при 16:9 → допуск 1° → разрешение → ближайшее достижимое. */
+function planFovSync(g,goal,srcPx){
+  const key=g.key,d=GAMES[key];
+  const goalH=Number(goal);
+  if(!Number.isFinite(goalH))return null;
+  const already169=Math.abs(g.resW/g.resH-MON)<1e-9;
+  const baseW=already169?g.resW:1920, baseH=already169?g.resH:1080;
+  const attemptMode=key==='valorant'?'fullscreen':g.resolutionMode;
+  const attempt={...g,resW:baseW,resH:baseH,resolutionMode:attemptMode};
+  const A=sliderSolve(key,goalH,M.transferAspect(attempt));
+  const autoNote=key==='valorant'&&attemptMode!==g.resolutionMode;
+  if(A.err<=FOV_TOL){
+    return{fov:A.fov,resW:baseW,resH:baseH,resolutionMode:attemptMode,options:[],
+      lever:A.err<1e-6?'already':'fov',err:A.err,approx:false,auto:autoNote,
+      real:M.realFov(key,A.fov,M.transferAspect(attempt))};
   }
-  if(lever==='resolution'){
-    const gen=retainQuality(g,generateResolutions(g,target,srcPx));
-    if(!gen.selected)return null;
-    const s=gen.selected;
-    return{fov:s.fov,resW:s.w,resH:s.h,options:gen.options,real:{h:s.realH,v:s.realV},lever};
+  const searchMode=key==='valorant'?'gpu_scaling':g.resolutionMode;
+  const searchState={...g,resolutionMode:searchMode};
+  if(!M.aspectAffects(searchState)){
+    return{fov:A.fov,resW:baseW,resH:baseH,resolutionMode:attemptMode,options:[],
+      lever:g.resolutionMode==='black_bars'?'locked':'noRes',err:A.err,approx:true,auto:autoNote,
+      real:M.realFov(key,A.fov,M.transferAspect(attempt))};
   }
-  const aspect=M.transferAspect(g);
-  const f=lever==='fov'?pickFov(g,target,aspect):(DEF[g.key].fov.value??g.fov);
-  return{fov:f,resW:g.resW,resH:g.resH,options:[],real:M.realFov(g.key,f,aspect),lever};
-}
-function syncViewSupported(g,asSource=false){
-  const d=GAMES[g.key];
-  if(!d.resAffects)return false;
-  if(g.key==='cs2'||g.key==='apex')return g.resolutionMode==='fullscreen';
-  if(g.key==='pubg')return g.resolutionMode==='fullscreen'&&pubgResOk(g.resW,g.resH);
-  if(g.key==='valorant')return g.resolutionMode==='gpu_scaling'||(asSource&&g.resolutionMode==='fullscreen');
-  return false;
-}
-function resolveView(g,goal,srcPx){
-  if(!M.aspectAffects(g)){
-    const aspect=M.transferAspect(g),f=DEF[g.key].fov.value??g.fov,real=M.realFov(g.key,f,aspect);
-    g.lever=Math.abs(real.h-goal.h)<1e-6?'already':'impossible';
-    return{fov:f,resW:g.resW,resH:g.resH,options:[],real,lever:g.lever};
+  const gen=retainQuality(g,jointSearch(searchState,goalH,srcPx));
+  if(!gen){
+    return{fov:A.fov,resW:baseW,resH:baseH,resolutionMode:attemptMode,options:[],
+      lever:'fov',err:A.err,approx:true,auto:autoNote,real:M.realFov(key,A.fov,M.transferAspect(attempt))};
   }
-  const gen=retainQuality(g,generateResolutions(g,goal.h,srcPx,goal));
-  if(!gen.selected)return null;
   const s=gen.selected;
-  g.lever=GAMES[g.key].fixed?'resolution':'both';
-  return{fov:s.fov,resW:s.w,resH:s.h,options:gen.options,real:{h:s.realH,v:s.realV},lever:g.lever};
+  const usesSlider=!d.fixed&&Math.abs(s.fov-d.defaultFov)>1e-9;
+  return{fov:s.fov,resW:s.w,resH:s.h,resolutionMode:searchMode,options:gen.options,
+    lever:usesSlider?'both':(d.fixed?'resolution':'both'),err:s.err,approx:s.err>FOV_TOL,
+    auto:key==='valorant'&&searchMode!==g.resolutionMode,real:{h:s.realH,v:s.realV}};
 }
 
 /* ═════════ ПЕРЕНОС ═════════ */
@@ -670,16 +611,18 @@ function convertSens(src,g){
   const ideal=srcCm*r,exact=M.sensFromCm(g.key,ideal,g.dpi,g.fov),rounded=roundSens(g.key,exact);
   g.idealCm=ideal;g.idealSens=exact;g.sens=rounded;g.actualCm=M.cm360(g.key,rounded,g.dpi,g.fov);
   g.issue=rangeIssue(g.key,exact,rounded);
-  g.transferAcc=g.issue?null:valueAccuracy(ideal,g.actualCm);
+  g.sensAcc=g.issue?null:valueAccuracy(ideal,g.actualCm);
   g.resolved=true;g.dirty=false;
   return g;
 }
 function updateFovAcc(g){
-  if(!fovOn()||g.goalH===null){g.fovAcc=null;g.hAcc=null;g.vAcc=null;return;}
+  if(!fovOn()){g.fovH=null;g.fovV=null;return;}
   const real=M.fovOf(g);
-  g.hAcc=valueAccuracy(g.goalH,real.h);
-  g.vAcc=g.goalV!==null?valueAccuracy(g.goalV,real.v):null;
-  g.fovAcc=g.vAcc===null?g.hAcc:Math.min(g.hAcc,g.vAcc);
+  const goalH=currentGoalH();
+  const src=games[0];
+  const goalV=src?M.fovOf(src).v:null;
+  g.fovH=Number.isFinite(goalH)?valueAccuracy(goalH,real.h):null;
+  g.fovV=Number.isFinite(goalV)?valueAccuracy(goalV,real.v):null;
 }
 function anchorQ(){
   const q=MM.anchor(method(),methodOpts());
@@ -755,21 +698,28 @@ function ratioScope(g,scope){
   const hipR=M.fovOf(g),cm=M.cm360(g.key,g.sens,g.dpi,g.fov);
   if(!(hipR.h>0&&cm>0))return null;
   const hipH=hipR.h;
-  let optic,native;
+  let optic,native,lo,hi,step,dec;
   if(g.key==='cs2'){
-    native=scope.baseH43/90;
+    native=scope.baseH43/GAMES.cs2.defaultFov;
     const v=M.vFromH(scope.baseH43,4/3);
     optic={h:M.hFromV(v,M.transferAspect(g)),v};
-  }else{
-    native=scope.hFov/103;
+    lo=.01;hi=3;step=1e-7;dec=7;
+  }else if(g.key==='valorant'){
+    native=scope.hFov/GAMES.valorant.defaultFov;
     const sc=Math.tan(rad(hipH)/2)/Math.tan(rad(103)/2);
-    optic={h:Math.abs(hipH-103)<1e-10?scope.hFov:deg(2*Math.atan(Math.tan(rad(scope.hFov)/2)*sc)),v:M.vFromH(scope.hFov,MON)};
+    optic={h:Math.abs(hipH-103)<1e-10?scope.hFov:deg(2*Math.atan(Math.tan(rad(scope.hFov)/2)*sc)),
+      v:M.vFromH(scope.hFov,MON)};
+    lo=.01;hi=10;step=.001;dec=3;
+  }else{
+    native=1/scope.zoom;
+    const oh=deg(2*Math.atan(Math.tan(rad(hipH)/2)/scope.zoom));
+    optic={h:oh,v:M.vFromH(oh,M.transferAspect(g))};
+    lo=.1;hi=2;step=.01;dec=2;
   }
   const hip={h:hipH,v:g.key==='valorant'?M.vFromH(103,MON):hipR.v};
   const r=scopeRatio(hip,optic);
   if(!(r>0))return null;
   const idealEff=1/r,idealZoom=idealEff/native;
-  const lo=.01,hi=g.key==='cs2'?3:10,step=g.key==='cs2'?1e-7:.001,dec=g.key==='cs2'?7:3;
   const clamped=idealZoom<lo||idealZoom>hi;
   const zoom=Number((Math.round(Math.max(lo,Math.min(hi,idealZoom))/step)*step).toFixed(dec));
   const eff=zoom*native;
@@ -829,7 +779,7 @@ function optionLabel(o){
   const rec=o.recommended?t('recommended')+' · ':'';
   const tier=o.tier?tierLabel(o.tier)+' · ':'';
   const f=!GAMES[o.gameKey]?.fixed&&Number.isFinite(o.fov)?' · FOV '+num(o.fov):'';
-  return rec+tier+o.w+'×'+o.h+f+' · H '+num(o.realH)+'°'+(o.viewMatch?' · V '+num(o.realV)+'°':'');
+  return rec+tier+o.w+'×'+o.h+f+' · H '+num(o.realH)+'°';
 }
 function resItems(g,options){
   const by=new Map();
@@ -839,24 +789,6 @@ function resItems(g,options){
     const arr=by.get(b.k);if(!arr?.length)continue;
     items.push({group:true,label:bandLabel(b.k)});
     arr.forEach(({o,i})=>items.push({value:i,label:optionLabel(o),rec:o.recommended}));
-  }
-  return items;
-}
-function apexCatalogItems(g){
-  const cat=apexCatalog(),items=[];
-  const fams=[['band',t('apexFamBand')],['ladder',t('apexFamLadder')],['native',t('apexFamNative')]];
-  for(const[key,label]of fams){
-    let arr=cat.filter(r=>r.fam===key);
-    if(!arr.length)continue;
-    if(key==='band'){
-      const keep=new Set([1536,1600,1728,APEX_RULES.band.maxW]);
-      for(let w=APEX_RULES.band.minW;w<=APEX_RULES.band.maxW;w+=20)keep.add(w);
-      arr=arr.filter(r=>keep.has(r.w));
-    }
-    if(key==='ladder')arr=arr.filter((r,i)=>i%4===0||r.w===1152);
-    items.push({group:true,label});
-    arr.forEach(r=>items.push({value:r.w+'x'+r.h,
-      label:r.w+'×'+r.h+' · '+num(Number(r.aspect.toFixed(6)))+':1 · H '+num(M.realFov('apex',g.fov,r.aspect).h)+'°'}));
   }
   return items;
 }
@@ -875,18 +807,29 @@ function infoBox(p){
     line(t('visibleFov'),'vis')+line(t('realH'),'realh')+line(t('realV'),'realv')+'</div>';
 }
 function accBox(g,p){
-  const sv=fovOn();
-  const fovLine=sv
-    ?'<div class="acc-line"><span class="lbl">'+t('fovAcc')+'</span>'+
-     '<span class="acc-pair"><span class="v" id="'+p+'-fa" style="color:'+accColor(g.hAcc)+'">H: '+acc(g.hAcc)+'</span>'+
-     '<span class="v" id="'+p+'-fa2" style="color:'+accColor(g.vAcc)+'">V: '+acc(g.vAcc)+'</span></span></div>'
-    :'';
-  return '<div class="accbox"><div class="acc-line"><span class="lbl">'+t('transferAcc')+'</span>'+
-    '<span class="v" id="'+p+'-ta" style="color:'+accColor(g.transferAcc)+'">'+acc(g.transferAcc)+'</span></div>'+fovLine+'</div>';
+  const ready=resultReady(g);
+  const sa=ready?g.sensAcc:null;
+  const showFov=fovOn()&&(g.participates||isRef(g))&&geoReady(g);
+  return '<div class="accbox">'+
+    '<div class="acc-block"><span class="acc-title">'+t('sensAcc')+'</span>'+
+    '<span class="acc-big" id="'+p+'-sa" style="color:'+accColor(sa)+'">'+acc(sa)+'</span></div>'+
+    '<div class="acc-block" id="'+p+'-fovblock" style="display:'+(showFov?'flex':'none')+'">'+
+    '<span class="acc-title">'+t('fovSyncAcc')+'</span>'+
+    '<span class="acc-pair"><span><em>H:</em><span id="'+p+'-fh" style="color:'+accColor(g.fovH)+'">'+acc(g.fovH)+'</span></span>'+
+    '<span><em>V:</em><span id="'+p+'-fv" style="color:'+accColor(g.fovV)+'">'+acc(g.fovV)+'</span></span></span></div></div>';
 }
-function leverText(g){
-  const lever=g.lever||leverOf(g,currentGoal());
-  return t('lever'+lever.charAt(0).toUpperCase()+lever.slice(1));
+function leverHTML(g){
+  const p=g.plan;
+  const lever=p?p.lever:(g===games[0]?'source':(fovOn()&&!g.participates&&!isRef(g)?'off':'fov'));
+  const label=lever==='source'?t('leverAlready'):
+    lever==='off'?t('lockOff'):t('lever'+lever.charAt(0).toUpperCase()+lever.slice(1));
+  const approx=p&&p.approx;
+  let extra='';
+  if(p&&Number.isFinite(p.err)&&p.err>1e-9)
+    extra+='<span class="dev">'+t('deviation')+': '+num(Number(p.err.toFixed(6)))+'°</span>';
+  if(p&&p.auto)extra+='<span class="dev">'+t('autoStretched')+'</span>';
+  return '<div class="lever-line'+(approx?' approx':'')+'" id="'+pfx(g)+'-lever"><b>'+
+    t('lever')+':</b> '+(approx?t('leverApprox')+' · ':'')+label+extra+'</div>';
 }
 function launchHTML(g,p){
   const l=GAMES[g.key].launch;
@@ -900,7 +843,7 @@ function renderGames(){
   grid.innerHTML='';
   const sync=fovOn(),cards=[];
   games.forEach((g,i)=>{
-    const d=GAMES[g.key],isMain=i===0,isApex=g.key==='apex';
+    const d=GAMES[g.key],isMain=i===0;
     if(d.fixed)g.fov=d.defaultFov;
     if(!d.modes.includes(g.resolutionMode))g.resolutionMode=d.modes[0];
     const part=!isMain&&sync&&g.participates;
@@ -914,19 +857,16 @@ function renderGames(){
         '<input type="text" id="'+g.id+'-sens" class="out" value="'+(ready?num(g.sens):'')+'" placeholder="--" readonly>'+
         '<button class="copy-btn" data-copy="'+g.id+'-sens" '+(ready?'':'disabled')+'>⧉</button></div>'+
         '<span class="hint err" id="'+g.id+'-range" style="display:none"></span></div>';
-    const quick=isApex?APEX_QUICK:STD169;
+    const quick=g.key==='apex'?APEX_QUICK:STD;
     const resField=usePicker
       ?'<div class="fgroup"><label>'+t('finalRes')+'</label>'+ddHTML(g.id+'-res',ready?g.resW+'×'+g.resH:'',ready?'':'disabled',t('afterCalc'))+'</div>'
       :'<div class="fgroup"><label>'+t('resolution')+'</label><div class="irow">'+
         '<input type="number" id="'+g.id+'-rw" value="'+g.resW+'"><input type="number" id="'+g.id+'-rh" value="'+g.resH+'"></div>'+
-        '<div class="quick">'+quick.map(([w,h])=>'<button class="qbtn '+(g.resW===w&&g.resH===h?'on':'')+'" data-res="'+g.id+':'+w+':'+h+'">'+w+'×'+h+'</button>').join('')+'</div>'+
-        (isApex?'<label style="margin-top:6px">'+t('apexCatalog')+'</label>'+ddHTML(g.id+'-apexcat','','',t('apexCatalog'))+
-          '<span class="hint">'+t('apexBandNote')+'</span>':'')+'</div>';
+        '<div class="quick">'+quick.map(([w,h])=>'<button class="qbtn '+(g.resW===w&&g.resH===h?'on':'')+'" data-res="'+g.id+':'+w+':'+h+'">'+w+'×'+h+'</button>').join('')+'</div></div>';
     const fovField='<div class="fgroup"><label>'+(finalFov?t('finalFov'):t('fov'))+'</label>'+
       '<input type="number" id="'+g.id+'-fov" value="'+(d.fixed?d.defaultFov:(finalFov&&!ready?'':g.fov))+'" '+
       (d.fixed||finalFov?'disabled':'')+' class="'+(finalFov?'out':'')+'">'+
       '<span class="hint">'+t('range')+': '+d.minFov+'–'+d.maxFov+'</span></div>';
-    const leverLine=sync?'<div class="hint" id="'+g.id+'-lever"><b>'+t('lever')+':</b> '+leverText(g)+'</div>':'';
     card.innerHTML=
       '<div class="gcard-head"><span class="gcard-title">'+(isMain?t('source'):t('target')+' '+i)+(isMain?'<span class="badge">'+t('main')+'</span>':'')+'</span>'+
       '<div class="gcard-tools">'+
@@ -941,7 +881,7 @@ function renderGames(){
       '<div class="fgroup"><label>'+t('resMode')+'<button class="help-btn" data-help="resmode">i</button></label>'+
       ddHTML(g.id+'-mode',modeItems(g).find(m=>m.value===g.resolutionMode)?.label||t('fullscreen'))+
       '<span class="hint err" id="'+g.id+'-gerr" style="display:none"></span></div>'+
-      resField+fovField+launchHTML(g,g.id)+leverLine+infoBox(g.id)+(!isMain?accBox(g,g.id):'');
+      resField+fovField+launchHTML(g,g.id)+(sync?leverHTML(g):'')+infoBox(g.id)+(!isMain?accBox(g,g.id):'');
     grid.appendChild(card);cards.push({g,card});
   });
   if(sync&&fovMode()==='fov_sync'&&ref&&games[0]){
@@ -962,10 +902,9 @@ function renderGames(){
       '<div class="fgroup"><label>'+(usePicker?t('finalRes'):t('resolution'))+'</label>'+
       (usePicker?ddHTML('ref-res',ready?g.resW+'×'+g.resH:'',ready?'':'disabled',t('afterCalc'))
         :'<div class="irow"><input type="number" id="ref-rw" value="'+g.resW+'"><input type="number" id="ref-rh" value="'+g.resH+'"></div>')+'</div>'+
-      '<div class="fgroup"><label>'+t('fov')+'</label><input type="number" id="ref-fov" value="'+(d.fixed?d.defaultFov:(ready?g.fov:''))+'" disabled class="'+(d.fixed?'':'out')+'"></div>'+
-      launchHTML(g,'ref')+
-      '<div class="hint" id="ref-lever"><b>'+t('lever')+':</b> '+leverText(g)+'</div>'+
-      infoBox('ref')+accBox(g,'ref');
+      '<div class="fgroup"><label>'+(d.fixed?t('fov'):t('finalFov'))+'</label><input type="number" id="ref-fov" value="'+(ready?g.fov:'')+'" disabled class="out">'+
+      '<span class="hint">'+t('range')+': '+d.minFov+'–'+d.maxFov+'</span></div>'+
+      launchHTML(g,'ref')+leverHTML(g)+infoBox('ref')+accBox(g,'ref');
     const mainCard=grid.children[0];
     grid.insertBefore(card,mainCard?mainCard.nextSibling:null);
     bindRefCard(card);
@@ -975,35 +914,22 @@ function renderGames(){
   $('games-scroll').scrollLeft=scroll;
   refreshReadouts();
 }
-function bindApexCatalog(g){
-  if(g.key!=='apex'||!$(g.id+'-apexcat-dd'))return;
-  dd(g.id+'-apexcat',apexCatalogItems(g),it=>{
-    const[w,h]=String(it.value).split('x').map(Number);
-    if(!apexFamily(w,h))return;
-    g.resW=w;g.resH=h;g.quality=null;g.lever=null;
-    const wi=$(g.id+'-rw'),hi=$(g.id+'-rh');
-    if(wi){wi.value=w;wi.classList.remove('error');}
-    if(hi){hi.value=h;hi.classList.remove('error');}
-    markStale(g);refreshReadouts();scheduleSide();
-  },t('apexCatalog'));
-}
 function bindCard(g,card){
   const isMain=games[0]===g;
   dd(g.id+'-game',Object.keys(GAMES).map(k=>({value:k,label:GAMES[k].name})),it=>{
     const d=GAMES[it.value];
     g.key=it.value;g.fov=d.defaultFov;g.resW=1920;g.resH=1080;
-    g.resolutionMode=d.modes.includes('fullscreen')?'fullscreen':d.modes[0];
-    g.participates=true;g.rawInput=d.rawInput;
-    g.quality=null;g.options=[];g.scopeCalcs={};g.chosenScope=null;g.lever=null;
+    g.resolutionMode='fullscreen';g.participates=true;
+    g.quality=null;g.options=[];g.scopeCalcs={};g.chosenScope=null;g.plan=null;
     if(isMain){g.sens=1;cloneRef();}else g.sens=null;
     invalidateAll();renderAll();
   });
   dd(g.id+'-mode',modeItems(g),it=>{
-    g.resolutionMode=it.value;g.quality=null;g.options=[];g.lever=null;
+    g.resolutionMode=it.value;g.quality=null;g.options=[];g.plan=null;
+    if(g.key==='valorant'&&it.value!=='gpu_scaling'&&!is169(g.resW,g.resH)){g.resW=1920;g.resH=1080;}
     markStale(g);renderAll();
   });
   bindResDropdown(g);
-  bindApexCatalog(g);
   const live=(suffix,fn)=>{
     const el=$(g.id+suffix);if(!el||el.disabled||el.readOnly)return;
     el.addEventListener('input',()=>{
@@ -1011,7 +937,6 @@ function bindCard(g,card){
       const ok=raw!==''&&Number.isFinite(n);
       el.classList.toggle('error',!ok);
       if(ok)fn(n);
-      if(suffix==='-fov')bindApexCatalog(g);
       markStale(g);refreshReadouts();scheduleSide();
     });
   };
@@ -1025,19 +950,19 @@ function bindCard(g,card){
       $('stale-banner').classList.remove('active');hasSavedConfig=false;
     }
   });
-  live('-rw',n=>{g.resW=Math.round(n);g.quality=null;g.lever=null;});
-  live('-rh',n=>{g.resH=Math.round(n);g.quality=null;g.lever=null;});
-  live('-fov',n=>{g.fov=GAMES[g.key].fixed?GAMES[g.key].defaultFov:n;g.quality=null;g.lever=null;});
+  live('-rw',n=>{g.resW=Math.round(n);g.quality=null;g.plan=null;});
+  live('-rh',n=>{g.resH=Math.round(n);g.quality=null;g.plan=null;});
+  live('-fov',n=>{g.fov=GAMES[g.key].fixed?GAMES[g.key].defaultFov:n;g.quality=null;g.plan=null;});
   card.querySelectorAll('[data-dpi]').forEach(b=>b.addEventListener('click',()=>{
     const[,v]=b.dataset.dpi.split(':');const el=$(g.id+'-dpi');el.value=v;el.dispatchEvent(new Event('input'));}));
   card.querySelectorAll('[data-res]').forEach(b=>b.addEventListener('click',()=>{
     const[,w,h]=b.dataset.res.split(':');
     $(g.id+'-rw').value=w;$(g.id+'-rh').value=h;
-    g.resW=+w;g.resH=+h;g.quality=null;g.lever=null;
+    g.resW=+w;g.resH=+h;g.quality=null;g.plan=null;
     card.querySelectorAll('[data-res]').forEach(x=>x.classList.toggle('on',x===b));
     markStale(g);refreshReadouts();scheduleSide();}));
   card.querySelector('[data-lock]')?.addEventListener('click',()=>{
-    g.participates=!g.participates;g.options=[];g.quality=null;g.lever=null;invalidateAll();renderAll();});
+    g.participates=!g.participates;g.options=[];g.quality=null;g.plan=null;invalidateAll();renderAll();});
   card.querySelector('[data-main]')?.addEventListener('click',()=>{
     if(g.issue){toast(rangeMessage(g));return;}
     games=games.filter(x=>x!==g);games.unshift(g);cloneRef();invalidateAll();renderAll();});
@@ -1050,16 +975,21 @@ function bindResDropdown(g){
   dd(g.id+'-res',resItems(g,g.options),it=>{
     const o=g.options[it.value];if(!o)return;
     g.resW=o.w;g.resH=o.h;if(Number.isFinite(o.fov))g.fov=o.fov;
+    if(g.plan){g.plan.err=o.err;g.plan.approx=o.err>FOV_TOL;g.plan.real={h:o.realH,v:o.realV};}
     rememberQuality(g);recalcAfterChoice(g);
   });
 }
 function bindRefCard(card){
   const g=ref;
-  dd('ref-mode',modeItems(g),it=>{g.resolutionMode=it.value;g.quality=null;g.options=[];g.lever=null;refReady=false;markStale(g);renderAll();});
+  dd('ref-mode',modeItems(g),it=>{
+    g.resolutionMode=it.value;g.quality=null;g.options=[];g.plan=null;refReady=false;
+    if(g.key==='valorant'&&it.value!=='gpu_scaling'&&!is169(g.resW,g.resH)){g.resW=1920;g.resH=1080;}
+    markStale(g);renderAll();});
   if(g.options?.length){
     dd('ref-res',resItems(g,g.options),it=>{
       const o=g.options[it.value];if(!o)return;
       g.resW=o.w;g.resH=o.h;if(Number.isFinite(o.fov))g.fov=o.fov;
+      if(g.plan){g.plan.err=o.err;g.plan.approx=o.err>FOV_TOL;g.plan.real={h:o.realH,v:o.realV};}
       rememberQuality(g);refReady=true;recalcAfterChoice(g);
     });
   }
@@ -1075,7 +1005,7 @@ function bindRefCard(card){
   ['ref-rw','ref-rh'].forEach(id=>$(id)?.addEventListener('input',e=>{
     const n=Math.round(Number(e.target.value));
     if(Number.isFinite(n)&&n>0)g[id==='ref-rw'?'resW':'resH']=n;
-    g.quality=null;g.lever=null;refReady=false;markStale(g);refreshReadouts();scheduleSide();}));
+    g.quality=null;g.plan=null;refReady=false;markStale(g);refreshReadouts();scheduleSide();}));
 }
 function recalcAfterChoice(g){
   if(!games[0])return;
@@ -1089,7 +1019,7 @@ function refreshReadouts(){
   calStates().forEach(g=>{
     const p=pfx(g),isSource=g===games[0];
     const ready=isRef(g)?(refReady&&resultReady(g)):(isSource||resultReady(g));
-    const geoOk=!geomError(g)&&gameReady(g.key);
+    const geoOk=!geomError(g);
     const cm=M.cm360(g.key,g.sens,g.dpi,g.fov),real=M.fovOf(g),vis=M.visibleFov(g);
     const set=(id,v)=>{const el=$(p+'-'+id);if(el)el.textContent=v;};
     const showGeo=isSource?geoOk:(geoReady(g)&&geoOk);
@@ -1099,19 +1029,17 @@ function refreshReadouts(){
     set('realh',showGeo?fov(real.h):'--°');
     set('realv',showGeo?fov(real.v):'--°');
     const lv=$(p+'-lever');
-    if(lv)lv.innerHTML='<b>'+t('lever')+':</b> '+leverText(g);
+    if(lv)lv.outerHTML=leverHTML(g);
     if(!isSource){
-      const th=$(p+'-th'),tv=$(p+'-tv');
-      if(th)th.remove();
-      if(tv)tv.remove();
-      const ta=$(p+'-ta');
-      if(ta){const show=ready;ta.textContent=acc(show?g.transferAcc:null);ta.style.color=accColor(show?g.transferAcc:null);}
-      const fa=$(p+'-fa');
-      if(fa){const show=geoReady(g)&&fovOn()&&g.goalH!==null&&(g.participates||isRef(g)||fovMode()==='sync_view');
-        fa.textContent='H: '+acc(show?g.hAcc:null);fa.style.color=accColor(show?g.hAcc:null);}
-      const fa2=$(p+'-fa2');
-      if(fa2){const show=geoReady(g)&&fovOn()&&g.goalV!==null;
-        fa2.textContent='V: '+acc(show?g.vAcc:null);fa2.style.color=accColor(show?g.vAcc:null);}
+      const sa=ready?g.sensAcc:null;
+      const saEl=$(p+'-sa');
+      if(saEl){saEl.textContent=acc(sa);saEl.style.color=accColor(sa);}
+      const fb=$(p+'-fovblock');
+      const showFov=fovOn()&&(g.participates||isRef(g))&&geoReady(g);
+      if(fb)fb.style.display=showFov?'flex':'none';
+      const fh=$(p+'-fh'),fv=$(p+'-fv');
+      if(fh){fh.textContent=acc(showFov?g.fovH:null);fh.style.color=accColor(showFov?g.fovH:null);}
+      if(fv){fv.textContent=acc(showFov?g.fovV:null);fv.style.color=accColor(showFov?g.fovV:null);}
       const sens=$(p+'-sens');
       if(sens){
         sens.classList.remove('out','range-bad');
@@ -1127,15 +1055,14 @@ function refreshReadouts(){
       if(cp)cp.disabled=!ready;
       const fr=$(p+'-res-dd');
       if(fr){const inp=fr.querySelector('.dd-input');inp.value=ready?g.resW+'×'+g.resH:'';inp.disabled=!ready;}
-      const fv=$(p+'-fov');
-      if(fv&&fv.disabled&&!GAMES[g.key].fixed)fv.value=geoReady(g)?g.fov:'';
+      const fv2=$(p+'-fov');
+      if(fv2&&fv2.disabled)fv2.value=geoReady(g)?g.fov:'';
     }
     const gerr=$(g.id+'-gerr');
     if(gerr){const e=geomError(g);gerr.textContent=e;gerr.style.display=e?'block':'none';
       ['rw','rh'].forEach(s=>$(g.id+'-'+s)?.classList.toggle('error',!!e));}
   });
 }
-const gameReady=k=>true;
 function scheduleSide(){
   if(sideScheduled)return;sideScheduled=true;
   requestAnimationFrame(()=>{sideScheduled=false;renderAxis();renderScopes();renderExport();updateDpi();updateSaveBtn();});
@@ -1180,7 +1107,7 @@ function renderAxis(){
       '<button class="copy-btn" data-copy="'+iid+'" '+(val?'':'disabled')+'>⧉</button></div>'+
       (calReady(g)&&!val?'<div class="scope-note">'+t('axisUnavailable')+'</div>':'')+
       '<div class="scope-note">'+t('range')+': '+a.min+'–'+a.max+' · '+t('step')+' '+num(a.step)+'</div>'+
-      '<div class="scope-acc">'+t('syncAcc')+': <span style="color:'+accColor(ac)+'">'+acc(ac)+'</span></div></div>';
+      '<div class="scope-acc">'+t('sensAcc')+': <span style="color:'+accColor(ac)+'">'+acc(ac)+'</span></div></div>';
     grid.appendChild(card);
   });
   bindCopies(grid);
@@ -1201,13 +1128,13 @@ function renderScopes(){
     const ready=calReady(g,true)&&Number.isFinite(g.sens);
     const split=splitScopeHV(g);
     const accHTML=r=>!r?.acc
-      ?'<div class="scope-acc">'+t('syncAcc')+': —</div>'
+      ?'<div class="scope-acc">'+t('sensAcc')+': —</div>'
       :split
-        ?'<div class="scope-acc">'+t('syncAcc')+' — H: '+acc(r.acc.h)+' · V: '+acc(r.acc.v)+'</div>'
-        :'<div class="scope-acc">'+t('syncAcc')+': '+acc(r.acc.h)+'</div>';
-    const meta=r=>'<div class="scope-meta"><span>'+t('scopeH')+' <b>'+fov(r.scopeH)+'</b></span>'+
-      '<span>'+t('scopeV')+' <b>'+fov(r.scopeV)+'</b></span>'+
-      '<span>'+t('scopeCm')+' <b>'+num(r.scopeCm)+'</b></span></div>';
+        ?'<div class="scope-acc">'+t('sensAcc')+' — H: '+acc(r.acc.h)+' · V: '+acc(r.acc.v)+'</div>'
+        :'<div class="scope-acc">'+t('sensAcc')+': '+acc(r.acc.h)+'</div>';
+    const meta=r=>'<div class="scope-meta"><span>'+t('realH')+' <b>'+fov(r.scopeH)+'</b></span>'+
+      '<span>'+t('realV')+' <b>'+fov(r.scopeV)+'</b></span>'+
+      '<span>'+t('cm360')+' <b>'+num(r.scopeCm)+'</b></span></div>';
     const list=scopeList(g);
     const calcs=ready?list.map(s=>g.key==='pubg'?perScopeCalc(g,s):ratioScope(g,s)).filter(Boolean):[];
     if(d.sharedScope&&calcs.length>1)note(t('scopeShared'));
@@ -1216,7 +1143,9 @@ function renderScopes(){
       const r=calcs.find(c=>c.scope.id===s.id),id=g.id+'-sc-'+s.id;
       if(r)g.scopeCalcs[s.id]=r;
       const setting=g.key==='cs2'?'Console → zoom_sensitivity_ratio':
-        g.key==='pubg'?'Per-scope sensitivity':(s.group==='ADS'?'ADS Sensitivity Multiplier':'Scoped Sensitivity Multiplier');
+        g.key==='pubg'?'Per-scope sensitivity':
+        g.key==='apex'?'Per Optic ADS Sensitivity':
+        (s.group==='ADS'?'ADS Sensitivity Multiplier':'Scoped Sensitivity Multiplier');
       const value=r?(g.key==='pubg'?num(r.applied):num(r.zoom)):'';
       const item=document.createElement('div');
       item.className='scope-item'+(d.sharedScope&&s.id===chosen?' chosen':'');
@@ -1233,6 +1162,7 @@ function renderScopes(){
       card.appendChild(item);
     });
     if(g.key==='valorant')note(t('valRoundNote'));
+    if(g.key==='apex')note(t('apexRoundNote'));
     grid.appendChild(card);
   });
   grid.querySelectorAll('[data-choose]').forEach(b=>b.addEventListener('click',()=>{
@@ -1268,14 +1198,14 @@ function exportText(g){
   if(g.issue)return rangeMessage(g);
   const d=GAMES[g.key];
   const cfg={game:d.name,sensitivity:g.sens,dpi:g.dpi,resolution:g.resW+'x'+g.resH,
-    fov:g.fov,resolutionMode:g.resolutionMode,rawInput:g.rawInput,windowsPointerSpeed:g.windowsSpeed};
+    fov:g.fov,resolutionMode:g.resolutionMode,windowsPointerSpeed:g.windowsSpeed};
   if(d.launch)cfg.launchOption=d.launch;
   if(Number.isFinite(g.axisScale))cfg.verticalSensitivity=g.axisScale;
   const calcs=g.scopeCalcs||{},ids=Object.keys(calcs);
   if(ids.length){
     if(d.sharedScope){
       const id=chosenScopeId(g),c=calcs[id]||calcs[ids[0]];
-      cfg.scopeSetting={appliedTo:c.scope.name,value:g.key==='pubg'?c.applied:c.zoom};
+      cfg.scopeSetting={appliedTo:c.scope.name,value:c.zoom};
     }else{
       cfg.scopes={};
       ids.forEach(id=>{const c=calcs[id];cfg.scopes[c.scope.name]=g.key==='pubg'?c.applied:c.zoom;});
@@ -1338,43 +1268,35 @@ function validateAll(){
       if(ge)return{msg:t('refTitle')+': '+ge,el:rw};
     }
   }
-  if(fovOn()&&fovMode()==='sync_view'){
-    if(!syncViewSupported(games[0],true))return{msg:t('syncViewSrcErr')};
-  }
   return null;
+}
+function applyPlan(g,p){
+  g.fov=p.fov;g.resW=p.resW;g.resH=p.resH;
+  g.resolutionMode=p.resolutionMode;g.options=p.options;g.plan=p;
 }
 function convertAll(){
   readDom();
   const bad=validateAll();
   if(bad){toast(bad.msg);if(bad.el){bad.el.classList.add('error');bad.el.focus();}return;}
   document.querySelectorAll('input.error').forEach(e=>e.classList.remove('error'));
-  const src=games[0],srcPx=src.resW*src.resH,sync=fovOn(),mode=fovMode(),target=Number($('target-hfov').value);
-  const srcReal=M.fovOf(src);
+  const src=games[0],srcPx=src.resW*src.resH,sync=fovOn();
+  const goal=currentGoalH();
   const plan=[];
-  if(sync&&mode==='fov_sync'&&ref){
-    const r=resolveTarget(ref,target,srcPx);
-    if(!r){toast(t('noCandidate'));return;}
-    plan.push({g:ref,r});
+  if(sync&&fovMode()==='fov_sync'&&ref){
+    const p=planFovSync(ref,goal,srcPx);
+    if(!p){toast(t('noCandidate'));return;}
+    plan.push({g:ref,p});
   }
   for(const g of games.slice(1)){
     if(sync&&g.participates){
-      const r=mode==='sync_view'?resolveView(g,srcReal,srcPx):resolveTarget(g,target,srcPx);
-      if(!r){toast(t('noCandidate'));return;}
-      plan.push({g,r});
-    }else{g.options=[];g.lever=null;}
+      const p=planFovSync(g,goal,srcPx);
+      if(!p){toast(t('noCandidate'));return;}
+      plan.push({g,p});
+    }else{g.options=[];g.plan=null;}
   }
-  plan.forEach(({g,r})=>{g.fov=r.fov;g.resW=r.resW;g.resH=r.resH;g.options=r.options;g.lever=r.lever;});
-  const applyGoals=(g,tgt)=>{const gl=goalsFor(g,tgt,mode,srcReal);g.goalH=gl.h;g.goalV=gl.v;};
-  if(ref&&plan.some(p=>p.g===ref)){
-    applyGoals(ref,target);
-    convertSens(src,ref);updateFovAcc(ref);refReady=true;
-  }
-  for(const g of games.slice(1)){
-    if(sync&&g.participates)applyGoals(g,mode==='sync_view'?srcReal.h:target);
-    else{g.goalH=null;g.goalV=null;}
-    convertSens(src,g);updateFovAcc(g);
-  }
-  if(!sync){calStates().forEach(g=>{if(g!==src){g.goalH=null;g.goalV=null;g.fovAcc=null;g.hAcc=null;g.vAcc=null;}});}
+  plan.forEach(({g,p})=>applyPlan(g,p));
+  if(ref&&plan.some(x=>x.g===ref)){convertSens(src,ref);updateFovAcc(ref);refReady=true;}
+  for(const g of games.slice(1)){convertSens(src,g);updateFovAcc(g);}
   hasConverted=true;isStale=false;hasSavedConfig=false;
   calStates().forEach(g=>{g.dirty=false;g.calDirty=false;g.scopeDirty=false;});
   $('stale-banner').classList.remove('active');
@@ -1394,13 +1316,13 @@ function markStale(changed=null){
 function invalidateAll(){
   hasConverted=false;isStale=false;refReady=false;hasSavedConfig=false;
   $('stale-banner').classList.remove('active');
-  calStates().forEach(g=>{g.dirty=true;g.calDirty=true;g.scopeDirty=true;});
+  calStates().forEach(g=>{g.dirty=true;g.calDirty=true;g.scopeDirty=true;g.plan=null;});
 }
 function renderAll(){
   if(fovOn()&&fovMode()==='fov_sync'&&(!ref||ref.id!=='ref-'+games[0]?.id))cloneRef();
   if(!fovOn()||fovMode()!=='fov_sync'){ref=null;refReady=false;}
   renderGames();renderAxis();renderScopes();renderExport();
-  updateDpiSelect();updateDpi();updateScopeAvailability();updateFovChip();updateMethodNotes();updateSaveBtn();
+  updateDpi();updateScopeAvailability();updateFovChip();updateMethodNotes();updateSaveBtn();
 }
 function updateScopeAvailability(){
   const is360=method()==='360',tg=$('toggle-scopes'),ad=$('scopes-addon');
@@ -1429,27 +1351,20 @@ function updateMethodNotes(){
     ' · '+(Math.abs(q-.75)<1e-9?'≡ MDH 75%':'≡ MDH 100%');
 }
 
-/* ═════════ DPI: ТОЛЬКО ИСТОЧНИК ═════════ */
-function updateDpiSelect(){
-  const sel=$('dpi-target-select');if(!sel)return;
-  const src=games[0];
-  sel.innerHTML=src?'<option value="'+src.id+'">'+GAMES[src.key].name+' ('+t('source')+')</option>':'';
-  if(src)sel.value=src.id;
-  sel.disabled=true;
-}
-const dpiGame=()=>games[0]||null;
-function updateDpi(){
-  const g=dpiGame();if(!g)return;
-  if(document.activeElement!==$('current-dpi'))$('current-dpi').value=Number.isFinite(g.dpi)?g.dpi:'';
-  if(document.activeElement!==$('current-sens'))$('current-sens').value=(g.issue?'':(Number.isFinite(g.sens)?num(g.sens):''));
-  calcDpi();
-}
+/* ═════════ DPI · ТОЛЬКО ИСТОЧНИК ═════════ */
 function dpiReady(g){
   if(!g)return false;
   const d=GAMES[g.key];
   if(!Number.isFinite(g.dpi)||g.dpi<100||g.dpi>25600)return false;
   if(!Number.isFinite(g.sens)||g.sens<d.range[0]||g.sens>d.range[1]||(g.sens===0&&g.key!=='pubg'))return false;
   return !geomError(g);
+}
+function updateDpi(){
+  const g=games[0];if(!g)return;
+  $('dpi-source-name').textContent=GAMES[g.key].name;
+  if(document.activeElement!==$('current-dpi'))$('current-dpi').value=Number.isFinite(g.dpi)?g.dpi:'';
+  if(document.activeElement!==$('current-sens'))$('current-sens').value=Number.isFinite(g.sens)?num(g.sens):'';
+  calcDpi();
 }
 function mostAccurateSens(key,ideal,dpi,fov,refCm){
   const d=GAMES[key];
@@ -1469,18 +1384,18 @@ function mostAccurateSens(key,ideal,dpi,fov,refCm){
 }
 let dpiTransfer=null;
 function calcDpi(){
-  const g=dpiGame(),out=$('dpi-result-value'),rnd=$('dpi-rounded'),a=$('dpi-accuracy'),
+  const g=games[0],out=$('dpi-result-value'),rnd=$('dpi-rounded'),a=$('dpi-accuracy'),
     df=$('dpi-cmdiff'),note=$('dpi-note'),btn=$('dpi-transfer-btn');
   out.textContent='--';out.style.color='';rnd.textContent='--';a.textContent='--';a.style.color='';df.textContent='--';
   btn.disabled=true;dpiTransfer=null;
-  if(!g){note.textContent=t('dpiSourceOnly');return;}
+  if(!g){note.textContent='';return;}
   note.textContent=t('dpiIdle');note.className='hint';
   const raw=$('new-dpi').value.trim(),nd=Number(raw);
   if(raw===''||!Number.isFinite(nd)||nd<100||nd>25600){$('new-dpi').classList.toggle('error',raw!=='');return;}
   $('new-dpi').classList.remove('error');
   const csRaw=$('current-sens').value.trim(),cs=Number(csRaw.replace(',','.'));
   const d=GAMES[g.key];
-  if(!dpiReady(g)){note.textContent=t('dpiNeedSync');return;}
+  if(!dpiReady(g)){note.textContent=t('dpiNeedSource');return;}
   if(csRaw===''||!Number.isFinite(cs)||cs<d.range[0]||cs>d.range[1]||(cs===0&&g.key!=='pubg'))return;
   const baseCm=M.cm360(g.key,roundSens(g.key,cs),g.dpi,g.fov);
   if(!(baseCm>0))return;
@@ -1497,18 +1412,19 @@ function calcDpi(){
   rnd.textContent=num(rounded);
   a.textContent=acc(av);a.style.color=accColor(av);
   df.textContent=num(actual-baseCm)+' '+tt('см','cm');
-  dpiTransfer={gameId:g.id,dpi:nd,sens:rounded};
+  dpiTransfer={dpi:nd,sens:rounded,current:csRaw};
   btn.disabled=false;
 }
 function transferDpi(){
-  const g=games.find(x=>x.id===dpiTransfer?.gameId);
-  if(!g||!dpiTransfer||!dpiReady(g)||g!==games[0]){calcDpi();return;}
+  const g=games[0];
+  if(!g||!dpiTransfer||!dpiReady(g)){calcDpi();return;}
   const{dpi,sens}=dpiTransfer;
   $('new-dpi').value='';
   g.dpi=dpi;g.sens=sens;
   const di=$(g.id+'-dpi'),si=$(g.id+'-sens');
   if(di)di.value=dpi;if(si)si.value=num(sens);
-  markStale();refreshReadouts();scheduleSide();updateDpi();toast(t('dpiTransferred'));
+  if(ref)ref.dpi=dpi;
+  invalidateAll();renderAll();toast(t('dpiTransferred'));
 }
 
 /* ═════════ ПРЕСЕТЫ ═════════ */
@@ -1516,7 +1432,7 @@ const store={
   get(k,f){try{const v=localStorage.getItem(k);return v===null?f:JSON.parse(v);}catch{return f;}},
   set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true;}catch{return false;}}
 };
-const PRESET_VERSION=7;
+const PRESET_VERSION=8;
 function capturePreset(){
   const rawInputs={},inputErrors={};
   document.querySelectorAll('#games-grid input,#axis-grid input,#scopes-grid input').forEach(inp=>{
@@ -1550,10 +1466,10 @@ function hydrateGame(raw){
   const g={...base,...raw};
   g.id=typeof raw.id==='string'&&raw.id?raw.id:base.id;
   g.participates=raw.participates!==false;
-  g.resolutionMode=GAMES[g.key].modes.includes(raw.resolutionMode)?raw.resolutionMode:GAMES[g.key].modes[0];
-  g.options=[];g.quality=null;g.lever=null;g.scopeCalcs={};g.exportOpen=false;
+  g.resolutionMode=GAMES[g.key].modes.includes(raw.resolutionMode)?raw.resolutionMode:'fullscreen';
+  g.options=[];g.quality=null;g.plan=null;g.scopeCalcs={};g.exportOpen=false;
   g.dirty=true;g.calDirty=true;g.scopeDirty=true;g.resolved=false;
-  g.issue=null;g.transferAcc=null;g.fovAcc=null;g.hAcc=null;g.vAcc=null;g.goalH=null;g.goalV=null;
+  g.issue=null;g.sensAcc=null;g.fovH=null;g.fovV=null;
   g.axisIdeal=null;g.axisScale=null;g.axisAcc=null;
   if(!Number.isFinite(Number(g.dpi)))g.dpi=800;
   if(!Number.isInteger(Number(g.resW)))g.resW=1920;
@@ -1572,18 +1488,19 @@ function normalizePreset(p){
   const c=p.controls||{},radios=c.radios||{},toggles=c.toggles||{};
   const legacy=p.version!==PRESET_VERSION;
   let m=c.method||radios['main-method']||'linear100';
+  if(m==='mdhReference')m=(c.mdhReference==='4:3')?'mdh75':'linear100';
   if(!['360','md0','mdh75','linear100','mdv100','source','customMdv'].includes(m))m='linear100';
   const controls={
     method:m,
     fovMode:(c.fovMode||radios['fov-sync-mode'])==='sync_view'?'sync_view':'fov_sync',
     fovOn:c.fovOn!==undefined?!!c.fovOn:!!toggles['toggle-sync-fov'],
-    target:String(c.target??'103'),
-    mdv:String(c.mdv??'100'),
-    axis:c.axis!==undefined?!!c.axis:!!toggles['toggle-axis'],
+    target:String(c.target??c.targetHfov??'103'),
+    mdv:String(c.mdv??c.mainMdvPercent??'100'),
+    axis:c.axis!==undefined?!!c.axis:!!toggles['toggle-axis-calib'],
     scopes:(c.scopes!==undefined?!!c.scopes:!!toggles['toggle-scopes'])&&m!=='360',
-    dpi:c.dpi!==undefined?!!c.dpi:!!toggles['toggle-dpi'],
+    dpi:c.dpi!==undefined?!!c.dpi:!!toggles['toggle-dpi-calculator'],
     export:c.export!==undefined?!!c.export:!!toggles['toggle-export'],
-    lang:['ru','en'].includes(c.lang)?c.lang:lang,
+    lang:['ru','en'].includes(c.lang||c.language)?(c.lang||c.language):lang,
     theme:['dark','light'].includes(c.theme)?c.theme:(document.documentElement.getAttribute('data-theme')||'dark'),
     hints:typeof c.hints==='boolean'?c.hints:hintsOn
   };
@@ -1628,7 +1545,7 @@ function loadPreset(raw){
     games.slice(1).forEach(g=>{
       if(Number.isFinite(Number(g.idealSens))){
         g.issue=rangeIssue(g.key,g.idealSens,roundSens(g.key,g.idealSens));
-        if(g.issue){g.transferAcc=null;hasSavedConfig=false;}
+        if(g.issue){g.sensAcc=null;hasSavedConfig=false;}
         else{g.dirty=false;g.calDirty=false;g.scopeDirty=false;}
       }
     });
@@ -1708,35 +1625,36 @@ function applyImport(){
   if(p.fov&&!d.fixed)g.fov=Math.max(d.minFov,Math.min(d.maxFov,p.fov));
   if(p.resW){g.resW=p.resW;g.resH=p.resH;}
   if(p.mode&&d.modes.includes(p.mode))g.resolutionMode=p.mode;
-  g.quality=null;g.options=[];g.lever=null;
+  if(geomError(g)){g.resW=1920;g.resH=1080;}
+  g.quality=null;g.options=[];g.plan=null;
   $('import-modal').classList.remove('active');invalidateAll();renderAll();
 }
 
 /* ═════════ КОНФИГИ ═════════ */
 const CONFIGS=[
-  {nick:'s1mple',cat:'pro',game:'cs2',sens:3.09,dpi:400,fov:90,resW:1280,resH:960,mode:'fullscreen'},
-  {nick:'ZywOo',cat:'pro',game:'cs2',sens:2,dpi:400,fov:90,resW:1280,resH:960,mode:'fullscreen'},
-  {nick:'m0NESY',cat:'pro',game:'cs2',sens:2.3,dpi:400,fov:90,resW:1280,resH:960,mode:'fullscreen'},
-  {nick:'NiKo',cat:'pro',game:'cs2',sens:1.38,dpi:400,fov:90,resW:1920,resH:1080,mode:'fullscreen'},
-  {nick:'donk',cat:'pro',game:'cs2',sens:1.5,dpi:800,fov:90,resW:1280,resH:960,mode:'fullscreen'},
-  {nick:'TenZ',cat:'pro',game:'valorant',sens:.315,dpi:800,fov:103,resW:1920,resH:1080,mode:'fullscreen'},
-  {nick:'yay',cat:'pro',game:'valorant',sens:.27,dpi:800,fov:103,resW:1920,resH:1080,mode:'fullscreen'},
-  {nick:'Demon1',cat:'pro',game:'valorant',sens:.2,dpi:800,fov:103,resW:1920,resH:1080,mode:'fullscreen'},
-  {nick:'aspas',cat:'pro',game:'valorant',sens:.4,dpi:800,fov:103,resW:1920,resH:1080,mode:'fullscreen'},
-  {nick:'TGLTN',cat:'pro',game:'pubg',sens:45,dpi:800,fov:90,resW:1920,resH:1080,mode:'fullscreen'},
-  {nick:'ImperialHal',cat:'pro',game:'apex',sens:1.6,dpi:800,fov:110,resW:1920,resH:1080,mode:'fullscreen'},
-  {nick:'Reps',cat:'pro',game:'apex',sens:1.3,dpi:800,fov:104,resW:1728,resH:1080,mode:'fullscreen'},
-  {nick:'chocoTaco',cat:'streamer',game:'pubg',sens:40,dpi:800,fov:90,resW:1920,resH:1080,mode:'fullscreen'},
-  {nick:'shroud',cat:'streamer',game:'cs2',sens:2.2,dpi:450,fov:90,resW:1920,resH:1080,mode:'fullscreen'},
-  {nick:'aceu',cat:'streamer',game:'apex',sens:1,dpi:800,fov:110,resW:1920,resH:1080,mode:'fullscreen'},
-  {nick:'iiTzTimothy',cat:'streamer',game:'apex',sens:1.4,dpi:800,fov:110,resW:1440,resH:1080,mode:'fullscreen'},
-  {nick:'Welyn',cat:'blogger',game:'rust',sens:.5,dpi:800,fov:90,resW:1920,resH:1080,mode:'fullscreen'},
-  {nick:'Frost',cat:'blogger',game:'rust',sens:.35,dpi:800,fov:85,resW:1920,resH:1080,mode:'fullscreen'},
-  {nick:'AimLab Coach',cat:'blogger',game:'valorant',sens:.35,dpi:800,fov:103,resW:1920,resH:1080,mode:'fullscreen'},
-  {nick:'community_01',cat:'user',game:'cs2',sens:1.6,dpi:800,fov:90,resW:1920,resH:1080,mode:'fullscreen'},
-  {nick:'community_02',cat:'user',game:'pubg',sens:50,dpi:800,fov:103,resW:1728,resH:1080,mode:'fullscreen'},
-  {nick:'community_03',cat:'user',game:'apex',sens:1.8,dpi:800,fov:104,resW:1600,resH:1024,mode:'fullscreen'},
-  {nick:'community_04',cat:'user',game:'rust',sens:.42,dpi:1600,fov:90,resW:1920,resH:1080,mode:'fullscreen'}
+  {nick:'s1mple',cat:'pro',game:'cs2',sens:3.09,dpi:400,fov:90,resW:1280,resH:960},
+  {nick:'ZywOo',cat:'pro',game:'cs2',sens:2,dpi:400,fov:90,resW:1280,resH:960},
+  {nick:'m0NESY',cat:'pro',game:'cs2',sens:2.3,dpi:400,fov:90,resW:1280,resH:960},
+  {nick:'NiKo',cat:'pro',game:'cs2',sens:1.38,dpi:400,fov:90,resW:1920,resH:1080},
+  {nick:'donk',cat:'pro',game:'cs2',sens:1.5,dpi:800,fov:90,resW:1280,resH:960},
+  {nick:'TenZ',cat:'pro',game:'valorant',sens:.315,dpi:800,fov:103,resW:1920,resH:1080},
+  {nick:'yay',cat:'pro',game:'valorant',sens:.27,dpi:800,fov:103,resW:1920,resH:1080},
+  {nick:'Demon1',cat:'pro',game:'valorant',sens:.2,dpi:800,fov:103,resW:1920,resH:1080},
+  {nick:'aspas',cat:'pro',game:'valorant',sens:.4,dpi:800,fov:103,resW:1920,resH:1080},
+  {nick:'TGLTN',cat:'pro',game:'pubg',sens:45,dpi:800,fov:90,resW:1920,resH:1080},
+  {nick:'ImperialHal',cat:'pro',game:'apex',sens:1.6,dpi:800,fov:110,resW:1920,resH:1080},
+  {nick:'Reps',cat:'pro',game:'apex',sens:1.3,dpi:800,fov:104,resW:1728,resH:1080},
+  {nick:'chocoTaco',cat:'streamer',game:'pubg',sens:40,dpi:800,fov:90,resW:1920,resH:1080},
+  {nick:'shroud',cat:'streamer',game:'cs2',sens:2.2,dpi:450,fov:90,resW:1920,resH:1080},
+  {nick:'aceu',cat:'streamer',game:'apex',sens:1,dpi:800,fov:110,resW:1920,resH:1080},
+  {nick:'iiTzTimothy',cat:'streamer',game:'apex',sens:1.4,dpi:800,fov:110,resW:1440,resH:1080},
+  {nick:'Welyn',cat:'blogger',game:'rust',sens:.5,dpi:800,fov:90,resW:1920,resH:1080},
+  {nick:'Frost',cat:'blogger',game:'rust',sens:.35,dpi:800,fov:85,resW:1920,resH:1080},
+  {nick:'AimLab Coach',cat:'blogger',game:'valorant',sens:.35,dpi:800,fov:103,resW:1920,resH:1080},
+  {nick:'community_01',cat:'user',game:'cs2',sens:1.6,dpi:800,fov:90,resW:1920,resH:1080},
+  {nick:'community_02',cat:'user',game:'pubg',sens:50,dpi:800,fov:103,resW:1728,resH:1080},
+  {nick:'community_03',cat:'user',game:'apex',sens:1.8,dpi:800,fov:104,resW:1600,resH:1024},
+  {nick:'community_04',cat:'user',game:'rust',sens:.42,dpi:1600,fov:90,resW:1920,resH:1080}
 ];
 let cfgCat='all';
 function renderCfgCats(){
@@ -1758,15 +1676,14 @@ function renderConfigs(){
       '<div class="cfg-game">'+GAMES[c.game].name+'</div>'+
       '<div class="cfg-stats"><span>Sens <b>'+c.sens+'</b></span><span>DPI <b>'+c.dpi+'</b></span>'+
       '<span>FOV <b>'+c.fov+'</b></span><span>eDPI <b>'+Math.round(c.sens*c.dpi)+'</b></span>'+
-      '<span style="grid-column:1/-1">'+c.resW+'×'+c.resH+' · '+t('fullscreen')+'</span></div>'+
+      '<span style="grid-column:1/-1">'+c.resW+'×'+c.resH+'</span></div>'+
       '<div class="cfg-note">'+t('cfgNote')+'</div>'+
       '<button class="btn btn-ghost" style="justify-content:center">'+t('cfgLoad')+'</button>';
     card.querySelector('button').addEventListener('click',()=>{
       const g=games[0];if(!g)return;
       const d=GAMES[c.game];
       Object.assign(g,{key:c.game,sens:c.sens,dpi:c.dpi,fov:d.fixed?d.defaultFov:c.fov,resW:c.resW,resH:c.resH,
-        resolutionMode:d.modes.includes(c.mode)?c.mode:d.modes[0],
-        rawInput:d.rawInput,quality:null,options:[],scopeCalcs:{},chosenScope:null,lever:null,goalH:null,goalV:null});
+        resolutionMode:'fullscreen',quality:null,options:[],scopeCalcs:{},chosenScope:null,plan:null});
       if(geomError(g)){g.resW=1920;g.resH=1080;}
       cloneRef();invalidateAll();renderAll();
       document.querySelector('.tab-btn[data-tab="converter"]').click();toast(t('cfgLoaded'));
@@ -1779,16 +1696,16 @@ function renderConfigs(){
 const HELP_MAP={
   methods:['methods','methods'],monitor:['interface','aspect'],fovsync:['fovsync','fov'],
   resmode:['games','resolution'],axis:['axis','axis'],scopes:['scopes','scopes'],
-  dpi:['dpi','dpi'],export:['presets','ingame'],accuracy:['accuracy','accuracy'],games:['games','games']
+  dpi:['dpi','dpi'],export:['presets','ingame'],games:['games','games']
 };
 function docs(){
   const RU={guide:[
 ['start','Быстрый старт',`<ol><li>В карточке <b>Источник</b> выбери игру и впиши её реальные настройки.</li>
 <li>Добавь цели кнопкой <b>+ Добавить игру</b>.</li><li>Выбери <b>метод переноса</b> — он один на весь сайт.</li>
 <li>При необходимости включи <b>Синхронизацию FOV</b>.</li><li>Нажми <b>Синхронизировать</b> или Enter.</li></ol>
-<div class="callout ok"><b>Важно.</b> Пока расчёт не выполнен, поля результатов пустые. После любой правки результат помечается устаревшим. Одна игра тоже считается.</div>`],
-['interface','Интерфейс и подсказки',`<p>Значок <code>i</code> открывает выбор <b>Руководство</b> или <b>Теория</b> и ведёт сразу к нужному разделу. <b>Enter</b> — синхронизировать, <b>Del</b> — сбросить.</p>
-<p>Информационный блок карточки показывает пять величин: см/360, дюймы/360, Видимый FOV, Real H-FOV и Real V-FOV. Все числа выводятся полными цифрами.</p>`],
+<div class="callout ok"><b>Важно.</b> Пока расчёт не выполнен, поля результатов пустые. После любой правки результат помечается устаревшим.</div>`],
+['interface','Интерфейс и подсказки',`<p>Значок <code>i</code> открывает выбор <b>Руководство</b> или <b>Теория</b>. <b>Enter</b> — синхронизировать, <b>Del</b> — сбросить.</p>
+<p>Информационный блок показывает пять величин: см/360, дюймы/360, Видимый FOV, Real H-FOV и Real V-FOV. Все числа полными цифрами.</p>`],
 ['methods','Метод переноса',`<table><tr><th>Метод</th><th>Что совпадает</th></tr>
 <tr><td>360° Distance</td><td>Физическая дистанция оборота; прицелы закрыты.</td></tr>
 <tr><td>MD 0%</td><td>Скорость в центре экрана.</td></tr>
@@ -1797,46 +1714,41 @@ function docs(){
 <tr><td>MDV 100%</td><td>Вертикаль на 100% высоты.</td></tr>
 <tr><td>Метод источника</td><td>CS2 → 4:3 (75%), Valorant и PUBG → 16:9 (100%).</td></tr>
 <tr><td>Пользовательский MDV</td><td>Любая вертикальная точка 0–500%.</td></tr></table>`],
-['fovsync','FOV Sync · чем достигается цель',`<p>Строка <b>«Чем достигается цель»</b> в карточке говорит, что именно меняет синхронизация:</p>
-<ul><li><b>CS2</b> — разрешением: ползунок фиксирован, поэтому обзор подгоняется аспектом. Даётся список из <b>семи классов по три качества</b>, включая «Выше 8K», со строкой <b>★ Рекомендуемое</b>.</li>
-<li><b>PUBG, Apex, Rust</b> — только ползунком FOV. Твоё разрешение остаётся нетронутым.</li>
-<li><b>Valorant</b> — FOV всегда 103. Если цель 103, геометрия уже совпадает; список разрешений содержит только 16:9, рекомендуемое — ближайшее к источнику (обычно 1920×1080).</li>
-<li><b>Black Bars</b> — разрешение не подменяется никогда.</li></ul>
-<p>Выбор любого варианта из списка сразу пересчитывает чувствительность, оси, прицелы и все точности. Выбор запоминается, пока не изменились метод, цель или геометрия источника.</p>`],
-['syncview','FOV источника',`<p>Берётся фактический обзор источника, и под него подгоняются оба угла целей. Игры с рычагами (CS2, PUBG, Apex, Valorant Stretched) меняют геометрию; игры без рычагов остаются пассивными и честно показывают свою точность — прогон не прерывается.</p>`],
+['fovsync','FOV Sync · порядок подбора',`<p>Синхронизация идёт строго по шагам:</p>
+<ol><li><b>Ползунок FOV при 16:9.</b> Подбирается значение внутриигрового FOV, дающее нужный реальный H-FOV. Разрешение остаётся 16:9.</li>
+<li><b>Допуск 1°.</b> Если расхождение не больше градуса — результат принят, разрешение не трогается.</li>
+<li><b>Разрешение.</b> Если промах больше градуса и разрешение влияет на обзор — подключается подбор разрешения вместе с ползунком.</li>
+<li><b>Ближайшее достижимое.</b> Если точное попадание невозможно ни ползунком, ни разрешением, берётся максимально близкий H-FOV и это помечается в карточке.</li></ol>
+<p>Строка <b>«Чем достигается цель»</b> показывает, какой шаг сработал, и величину отклонения.</p>
+<div class="callout"><b>Valorant.</b> В полноэкранном режиме разрешение меняет только качество картинки — обзор всегда 103°. Поэтому при цели ниже 103° режим автоматически переключается на <b>Stretched</b>, где аспект действительно меняет горизонталь. Об этом появляется отдельная пометка.</div>
+<p>Когда разрешение участвует, список содержит <b>семь классов по три качества</b>, включая «Выше 8K». Строка <b>★ Рекомендуемое</b> выбирается сначала по точности FOV, затем по близости к качеству источника. Выбор запоминается между пересчётами.</p>`],
+['syncview','FOV источника',`<p>Цель берётся из фактического обзора источника — его Real H-FOV. Дальше работает тот же порядок: ползунок при 16:9, допуск 1°, затем разрешение, затем ближайшее достижимое.</p>
+<p>Точность показывается раздельно: <b>H</b> — насколько совпала горизонталь, <b>V</b> — насколько совпала вертикаль. Вертикаль сейчас только отображается, подбор по ней не выполняется.</p>`],
+['accuracy','Две разные точности',`<p><b>Точность переноса чувствительности</b> — одно число. Сравнивает идеальную см/360 с той, которая получилась после округления сенсы до шага игры.</p>
+<p><b>Точность синхронизации FOV</b> — два числа, <code>H:</code> и <code>V:</code>. Показывает, насколько реальные углы обзора цели совпали с целевыми.</p>`],
 ['axis','Синхронизация осей',`<ul><li><b>CS2</b> — <code>sensitivity_y_scale</code>, 0.1–2, шаг 0.000001.</li>
 <li><b>PUBG</b> — Vertical Sensitivity, 0–2, шаг 0.01; при 16:10 игра применяет собственную коррекцию.</li>
-<li><b>Valorant и Apex</b> — отдельной настройки нет.</li>
-<li><b>Rust</b> — настройка есть, расчёт не выполняется.</li></ul>
-<p>При стандартном 16:9 множитель равен 1.</p>`],
-['scopes','Синхронизация прицелов',`<p>Для каждого прицела показаны его <b>H-FOV, V-FOV и см/360</b>. У CS2 и Valorant несколько прицелов делят одну настройку — кнопка <b>Выбрать</b> помечает, под какой прицел считать; это значение попадает в экспорт.</p>
-<ul><li><b>CS2</b> — <code>zoom_sensitivity_ratio</code>, шаг 0.0000001, диапазон 0.01–3.</li>
+<li><b>Valorant</b> и <b>Apex Legends</b> — отдельной настройки нет.</li>
+<li><b>Rust</b> — настройка есть, расчёт не выполняется.</li></ul>`],
+['scopes','Синхронизация прицелов',`<p>Для каждого прицела показаны его H-FOV, V-FOV и см/360.</p>
+<ul><li><b>CS2</b> — <code>zoom_sensitivity_ratio</code>, шаг 0.0000001, диапазон 0.01–3. Настройка общая: кнопка <b>Выбрать</b> помечает, под какой прицел считать.</li>
 <li><b>Valorant</b> — две группы: ADS и Scoped, шаг 0.001, диапазон 0.01–10.</li>
 <li><b>PUBG</b> — отдельная целая чувствительность на прицел, включая 15×.</li>
-<li><b>Apex и Rust</b> — множители не проверены, расчёт закрыт.</li></ul>`],
-['dpi','Калькулятор DPI',`<p>Работает <b>только для источника</b>: правки целей могли бы сломать перенос. Сохраняет см/360 при смене DPI, текущую чувствительность можно править вручную. Кнопка <b>Перенести в источник</b> активна только пока результат соответствует текущему состоянию карточки.</p>`],
+<li><b>Apex Legends</b> — Per Optic ADS Sensitivity на каждую оптику, шаг 0.01, диапазон 0.1–2.</li>
+<li><b>Rust</b> — множители не проверены, расчёт закрыт.</li></ul>`],
+['dpi','Калькулятор DPI',`<p>Работает <b>только с источником</b>. Пересчёт идёт от его см/360, поэтому перенос в цели не нарушается.</p>
+<p>Кнопка <b>Перенести в источник</b> активна, пока результат соответствует текущим настройкам. После переноса результаты помечаются устаревшими.</p>`],
 ['presets','Пресеты, импорт и экспорт',`<p>Пресет хранит игры, опорное состояние, метод, сырые значения полей, ошибки, состояние DPI, раскрытые конфиги, вкладку и прокрутку. Старые форматы обновляются автоматически.</p>
-<p><b>Сохранить в конфиг</b> доступно после синхронизации, если нет устаревших результатов и значений вне диапазона.</p>`],
-['configs','Конфиги',`<p>Фильтр по категории, игре и нику; загрузка в источник одной кнопкой.</p>`],
-['accuracy','Точность',`<p><b>Точность переноса чувствительности</b> — одно число: сравнение идеального см/360 с тем, что игра примет после округления.</p>
-<p><b>Точность синхронизации FOV</b> — пара <code>H:</code> и <code>V:</code>: насколько реальные углы цели совпали с целью синхронизации.</p>
-<p>Если сенса вне диапазона игры, поле краснеет, копирование и сохранение блокируются, а в предупреждении указан допустимый целочисленный DPI.</p>`],
-['games','Игры и режимы',`<ul><li><b>Полноэкранный</b> — геометрия по разрешению.</li>
-<li><b>Чёрные полосы</b> — геометрия монитора, разрешение не подменяется и не может быть шире монитора.</li>
-<li><b>Stretched</b> — Valorant, 1.45 … 16:9; доступен вручную и в режиме «FOV источника».</li>
+<p><b>Сохранить в конфиг</b> открывает блок экспорта: по файлу на игру, с осью, прицелами и параметром запуска там, где он нужен.</p>`],
+['configs','Конфиги',`<p>Фильтр по категории, игре и нику; сортировка по нику, игре или чувствительности. Кнопка <b>Загрузить в источник</b> подставляет конфиг в первую карточку.</p>`],
+['games','Игры и режимы',`<ul><li><b>CS2</b> — Fullscreen и Black Bars; в полосах разрешение не может быть шире монитора.</li>
+<li><b>Valorant</b> — Fullscreen только 16:9, Stretched 1.45 … 16:9, Black Bars.</li>
 <li><b>PUBG</b> — только точные 16:9 или 16:10.</li>
-<li><b>Apex</b> — полноэкранный режим, разрешения по проверенным правилам.</li>
-<li><b>Rust</b> — работает только ползунок FOV.</li></ul>`],
-['apex','Apex · проверенные разрешения',`<p>Все размеры ставятся в <b>полноэкранном режиме</b>, картинка растягивается по горизонтали, <b>см/360 не меняется</b>. Чтобы разрешения работали корректно, введите в параметр запуска:</p>
-<div class="formula">+mat_letterbox_aspect_min 1.0</div>
-<h4>Три правила</h4>
-<ul><li><b>Высота 1080, ширина 1440…1920</b> с шагом 1.</li>
-<li><b>Лестница 4:3</b>: <code>w = 4k, h = 3k</code>, k от 360 down до 288 — от 1440×1080 до 1152×864.</li>
-<li><b>Список самой игры</b> — 14 размеров.</li></ul>
-<p>Каталог генерируется из правил, а введённое вручную значение проверяется ими же. Выше 1920×1080 у Apex размеров нет.</p>`],
-['faq','Частые вопросы',`<h4>Почему разрешение не меняется?</h4><p>Смотри строку «Чем достигается цель»: у большинства игр рычаг — ползунок FOV, разрешение остаётся твоим.</p>
-<h4>Почему значение красное?</h4><p>Оно вне диапазона игры; в предупреждении указан допустимый целочисленный DPI.</p>
-<h4>Почему прицелы закрыты при 360°?</h4><p>У метода нет угловой модели.</p>`]
+<li><b>Apex</b> — разрешения по проверенным правилам, с параметром запуска.</li>
+<li><b>Rust</b> — геометрия от разрешения не зависит.</li></ul>`],
+['faq','Частые вопросы',`<h4>Почему разрешение не поменялось?</h4><p>Ползунок FOV попал в цель с точностью до градуса — по правилу разрешение в этом случае не трогается.</p>
+<h4>Почему Valorant переключился на Stretched?</h4><p>В полноэкранном режиме его обзор всегда 103°, и цель ниже 103° там недостижима.</p>
+<h4>Почему значение красное?</h4><p>Оно вне диапазона игры; в предупреждении указан допустимый целочисленный DPI.</p>`]
 ],theory:[
 ['sens','Чувствительность и движок',`<table><tr><th>Игра</th><th>Модель</th></tr>
 <tr><td>CS2 / Apex</td><td>yaw 0.022°</td></tr><tr><td>Valorant</td><td>yaw 0.07°</td></tr>
@@ -1844,79 +1756,75 @@ function docs(){
 <tr><td>Rust</td><td>обратно пропорциональна sens · DPI · FOV</td></tr></table>`],
 ['cm360','см/360',`<div class="formula">см/360 = 914.4 / (S · DPI · yaw)
 PUBG:  K · b^(25 − S) / (DPI · F/103)
-Rust:  609600 / (S · DPI · FOV)</div>
-<p>В формулу Apex ни разрешение, ни FOV не входят — они меняют только обзор.</p>`],
+Rust:  609600 / (S · DPI · FOV)</div>`],
 ['dpi','DPI и eDPI',`<p>Смена DPI вдвое требует деления чувствительности вдвое. Калькулятор сравнивает оба соседних значения на сетке игры по фактическому см/360.</p>`],
 ['fov','Внутриигровой FOV против Real H/V',`<div class="formula">H = 2·atan( tan(V/2) · aspect )
 V = 2·atan( tan(H/2) / aspect )</div>
-<p>CS2 хранит горизонталь при 4:3, Valorant — при 16:9, Rust — точную вертикаль, Apex переводит ползунок через <code>cl_fovScale</code>.</p>
-<p><b>Видимый FOV</b> — угол самой картинки. В чёрных полосах он считается по разрешению картинки, тогда как Real H-FOV использует геометрию монитора.</p>`],
+<p>CS2 хранит горизонталь 90° при 4:3. Valorant — 103° при 16:9 с потолком. Rust задаёт точную вертикаль. Apex переводит ползунок через <code>cl_fovScale = 1 + (FOV−70)·0.01375</code>.</p>`],
 ['aspect','Соотношение сторон',`<p>Монитор зафиксирован как 16:9; все якоря методов определены относительно него.</p>`],
-['resolution','Разрешение: сжатие и растяжение',`<p>CS2 при FOV 90: 1920×1080 даёт H ≈ 106.26°, 1280×960 — ровно 90°. Apex при FOV 90: 1920×1080 даёт H ≈ 105.54°, 1440×1080 — ровно 89.25°.</p>`],
+['resolution','Разрешение и рычаги',`<div class="formula">CS2:      a* = tan(H_цель/2) / 0.75
+Valorant: a* = tan(min(H_цель,103)/2) / 0.75,  a ∈ [1.45, 16/9]</div>
+<p>CS2 при FOV 90: 1920×1080 даёт H ≈ 106.26°, 1280×960 — ровно 90°. Valorant в Stretched при аспекте 1.45 даёт H ≈ 94.806°, при 16/9 — 103°.</p>
+<p>Apex при FOV 90: 1920×1080 даёт H ≈ 105.54°, 1440×1080 — ровно 89.25°.</p>`],
 ['engines','Зависимость от движка',`<table><tr><th>Игра</th><th>Рычаг обзора</th></tr>
-<tr><td>CS2 Fullscreen</td><td>аспект разрешения</td></tr><tr><td>CS2 Black Bars</td><td>нет</td></tr>
-<tr><td>Valorant Stretched</td><td>аспект разрешения</td></tr><tr><td>Valorant Fullscreen</td><td>нет — H всегда 103°</td></tr>
-<tr><td>PUBG</td><td>ползунок FOV; аспект меняет вертикаль</td></tr>
+<tr><td>CS2</td><td>аспект разрешения; ползунок фиксирован</td></tr>
+<tr><td>Valorant Fullscreen</td><td>нет — H всегда 103°</td></tr>
+<tr><td>Valorant Stretched</td><td>аспект разрешения</td></tr>
+<tr><td>PUBG</td><td>ползунок = точная горизонталь</td></tr>
 <tr><td>Apex</td><td>ползунок задаёт вертикаль, аспект — горизонталь</td></tr>
-<tr><td>Rust</td><td>ползунок FOV</td></tr></table>`],
+<tr><td>Rust</td><td>ползунок задаёт вертикаль</td></tr></table>`],
 ['blackbars','Чёрные полосы',`<p>Полосы убирают обзор: геометрия переноса считается по монитору, разрешение не подменяется и не может быть шире монитора.</p>`],
-['stretched','Valorant Stretched',`<div class="formula">H = min(103, 2·atan(0.75·aspect))</div>
-<p>Аспект 1.45 … 16:9, вертикаль фиксирована от 103° при 16:9.</p>`],
-['apex','Apex · модель разрешения',`<div class="formula">cl_fovScale = 1 + (FOV − 70) · 0.01375
-baseH43     = 70 · cl_fovScale
-V           = vFromH(baseH43, 4/3)
-H           = hFromV(V, aspect)</div>
-<p>Ползунок задаёт вертикаль, аспект — горизонталь. В FOV Sync меняется только ползунок, разрешение остаётся твоим.</p>`],
+['stretched','Valorant Stretched',`<div class="formula">H = min(103, 2·atan(0.75·aspect))
+V = vFromH(103, 16/9)</div>
+<p>Аспект 1.45 … 16:9. Горизонталь растёт с аспектом и упирается в 103° около 1.6762.</p>`],
 ['methods','Математика методов',`<div class="formula">θ(q) = atan( q · tan(FOV/2) )
 ratio = θ_source(q) / θ_target(q)
 см/360_цели = см/360_источника · ratio</div>
 <p>MDV переводится в горизонтальный якорь умножением на 9/16.</p>`],
-['generation','Генерация разрешений',`<div class="formula">tan(V_проекции/2) = 0.75   (CS2 и Valorant)
-a* = tan(H_цель/2) / 0.75</div>
-<p>Каждый из семи классов пикселей делится на три равные зоны. В каждой перебираются целые высоты и ближайшие целые ширины вокруг <code>a*·h</code>; выбирается пара с минимальной ошибкой реального H-FOV. Генератор работает только для CS2, где разрешение — единственный рычаг.</p>`],
-['ingame','Встроенные методы игр',`<p>Каждая игра по-своему пересчитывает чувствительность при смене FOV: CS2 через zoom ratio, Valorant через группы ADS/Scoped, PUBG через отдельные значения, Rust — FOV прямо в формуле.</p>`],
+['generation','Генерация разрешений',`<p>Каждый из семи классов пикселей делится на три равные зоны. В каждой перебираются целые высоты и ближайшие целые ширины вокруг идеального аспекта, а для игр с ползунком — ещё и все значения ползунка. Выбирается пара с минимальной ошибкой реального H-FOV.</p>
+<p>Рекомендация выбирается <b>сначала по точности FOV</b>, затем по близости числа пикселей к источнику.</p>`],
+['ingame','Встроенные методы игр',`<p>Каждая игра по-своему пересчитывает чувствительность при смене FOV: CS2 через zoom ratio, Valorant через группы ADS/Scoped, PUBG через отдельные значения, Apex через per-optic множитель, Rust — FOV прямо в формуле.</p>`],
 ['scopes','Геометрия прицелов',`<div class="formula">CS2:      native = baseH43 / 90
 Valorant: native = hFov / 103
+Apex:     native = 1 / magnification
 zoom = (1 / ratio) / native</div>`],
 ['axis','Вертикальная ось',`<div class="formula">geometry: factor = θ(H_эталон_16:9, q) / θ(H_факт, q)
-PUBG:     factor = желаемое / нативное</div>
-<p>Если геометрия не зависит от разрешения, эталон и факт совпадают, и множитель равен 1.</p>`],
+PUBG:     factor = желаемое / нативное</div>`],
 ['vertical','Почему вертикаль нельзя задать по прицелам',`<p>Одна настройка на игру; у разных прицелов разные углы, значит и требуемая компенсация разная.</p>`],
 ['accuracy','Как считается точность',`<div class="formula">точность = 100 − |факт − идеал| / идеал · 100</div>`],
 ['games','Особенности игр',`<h4>CS2</h4><p>Фиксированные 90° при 4:3, одна настройка прицелов, ось с шагом 0.000001.</p>
 <h4>Valorant</h4><p>Фиксированные 103°, вертикальной настройки нет, две группы множителей.</p>
 <h4>PUBG</h4><p>Ползунок — точная горизонталь 80–103, целая чувствительность, семь прицелов.</p>
-<h4>Apex</h4><p>Ползунок 70–110, разрешения по правилам, вертикальной настройки нет, прицелы не проверены.</p>
+<h4>Apex</h4><p>Ползунок 70–110, вертикальной настройки нет, семь оптик с отдельными множителями.</p>
 <h4>Rust</h4><p>Вертикальный ползунок 70–90; ось и прицелы не проверены.</p>`],
 ['glossary','Словарь',`<table><tr><td><b>Якорь q</b></td><td>Точка экрана, где скорость совпадает</td></tr>
 <tr><td><b>Опорное состояние</b></td><td>Независимая копия источника в синхронизированной геометрии</td></tr>
-<tr><td><b>Видимый FOV</b></td><td>Угол самой картинки на экране</td></tr></table>`]
+<tr><td><b>Допуск</b></td><td>1° — порог, при котором разрешение не подключается</td></tr></table>`]
 ]};
   const EN={guide:[
 ['start','Quick start',`<ol><li>Set your current game in the <b>Source</b> card.</li><li>Add targets.</li>
-<li>Pick one <b>transfer method</b>.</li><li>Optionally enable <b>FOV sync</b>.</li><li>Press <b>Synchronize</b>.</li></ol>
-<div class="callout ok"><b>Note.</b> Results stay empty until you synchronize; edits mark them stale. A single game is calculated too.</div>`],
-['interface','Interface and hints',`<p>The <code>i</code> icon opens the matching <b>Guide</b> or <b>Theory</b> section. <b>Enter</b> synchronizes, <b>Del</b> resets. The info block shows five values with full digits.</p>`],
+<li>Pick one <b>transfer method</b>.</li><li>Optionally enable <b>FOV sync</b>.</li><li>Press <b>Synchronize</b>.</li></ol>`],
+['interface','Interface and hints',`<p>The <code>i</code> icon opens the matching section. <b>Enter</b> synchronizes, <b>Del</b> resets. Five values are shown with full digits.</p>`],
 ['methods','Transfer methods',`<table><tr><th>Method</th><th>What matches</th></tr>
 <tr><td>360° Distance</td><td>Physical turn distance</td></tr><tr><td>MD 0%</td><td>Screen center</td></tr>
 <tr><td>MDH 75%</td><td>75% of 16:9 width</td></tr><tr><td>MDH 100%</td><td>Screen edge</td></tr>
 <tr><td>MDV 100%</td><td>Vertical axis</td></tr><tr><td>Source method</td><td>Source game's native format</td></tr>
 <tr><td>Custom MDV</td><td>Any vertical anchor 0–500%</td></tr></table>`],
-['fovsync','FOV Sync · what moves the view',`<p>The <b>“How the target is reached”</b> line states exactly what changes: CS2 moves resolution (seven classes × three qualities), PUBG/Apex/Rust move only the FOV slider, Valorant already matches 103° and offers a 16:9 resolution list with the source-nearest recommended.</p>`],
-['syncview','Source FOV',`<p>Matches both angles to your source's actual view. Games without a lever stay passive and report honest accuracy instead of aborting the run.</p>`],
-['axis','Axis sync',`<p>CS2 and PUBG are calculated. Valorant and Apex have no such setting. Rust has the setting but is not calculated.</p>`],
-['scopes','Scope sync',`<p>Each scope shows H-FOV, V-FOV and cm/360. Where scopes share a setting, <b>Choose</b> marks which one goes into the export. Apex and Rust stay closed.</p>`],
-['dpi','DPI calculator',`<p>Source only: editing targets could break the transfer. Keeps cm/360; <b>Transfer to source</b> is enabled only while the preview matches the card.</p>`],
+['fovsync','FOV Sync · solving order',`<ol><li><b>FOV slider at 16:9.</b> Resolution stays 16:9.</li>
+<li><b>1° tolerance.</b> Within a degree the result is accepted and resolution is untouched.</li>
+<li><b>Resolution.</b> A larger miss brings resolution into the search, together with the slider.</li>
+<li><b>Closest achievable.</b> If neither can hit the target, the nearest H-FOV is used and flagged.</li></ol>
+<div class="callout"><b>Valorant.</b> Fullscreen only changes image quality — the view is always 103°. For lower targets the mode switches to <b>Stretched</b> automatically, with a visible note.</div>`],
+['syncview','Source FOV',`<p>The goal is the source's real H-FOV, then the same order applies. H and V accuracy are reported separately; V is displayed only.</p>`],
+['accuracy','Two different accuracies',`<p><b>Sensitivity transfer accuracy</b> is a single number. <b>FOV sync accuracy</b> is two numbers, H and V.</p>`],
+['axis','Axis sync',`<p>CS2 and PUBG are calculated. Valorant and Apex have no such setting. Rust has it but is not calculated.</p>`],
+['scopes','Scope sync',`<p>CS2, Valorant, PUBG and Apex are all calculated. Apex uses Per Optic ADS Sensitivity, step 0.01, range 0.1–2. Rust stays closed.</p>`],
+['dpi','DPI calculator',`<p>Works with the <b>source only</b>, so target transfers are never disturbed.</p>`],
 ['presets','Presets, import and export',`<p>Presets store the full state and migrate older formats. <b>Save to config</b> unlocks the export block.</p>`],
 ['configs','Configs',`<p>Filter by category, game and nickname; load into the source card.</p>`],
-['accuracy','Accuracy',`<p><b>Sensitivity transfer accuracy</b> is a single number. <b>FOV sync accuracy</b> is the H and V pair. Full digits everywhere.</p>`],
-['games','Games and modes',`<p>Fullscreen uses render geometry; Black Bars keep monitor geometry; Stretched is Valorant's 1.45 … 16:9; PUBG accepts exact 16:9/16:10; Apex uses verified rules; Rust is FOV-only.</p>`],
-['apex','Apex · verified resolutions',`<p>All sizes are set in <b>Fullscreen</b>. The image stretches horizontally and <b>cm/360 does not change</b>. Enter this launch option:</p>
-<div class="formula">+mat_letterbox_aspect_min 1.0</div>
-<ul><li>Height 1080, width 1440…1920, step 1.</li>
-<li>4:3 ladder: w = 4k, h = 3k, k from 360 down to 288.</li>
-<li>The game's own 14 sizes.</li></ul>`],
-['faq','FAQ',`<h4>Resolution not changing?</h4><p>Read the “How the target is reached” line.</p>`]
+['games','Games and modes',`<p>Valorant fullscreen is 16:9 only, Stretched is 1.45 … 16:9. PUBG accepts exact 16:9/16:10. Rust ignores resolution.</p>`],
+['faq','FAQ',`<h4>Resolution unchanged?</h4><p>The slider hit the target within a degree.</p>
+<h4>Valorant switched to Stretched?</h4><p>Fullscreen cannot reach a target below 103°.</p>`]
 ],theory:[
 ['sens','Sensitivity and engines',`<table><tr><th>Game</th><th>Model</th></tr>
 <tr><td>CS2 / Apex</td><td>yaw 0.022</td></tr><tr><td>Valorant</td><td>yaw 0.07</td></tr>
@@ -1926,26 +1834,22 @@ PUBG:     factor = желаемое / нативное</div>
 ['fov','In-game FOV vs Real H/V',`<div class="formula">H = 2·atan( tan(V/2) · aspect )
 V = 2·atan( tan(H/2) / aspect )</div>`],
 ['aspect','Aspect ratio',`<p>The monitor is fixed at 16:9.</p>`],
-['resolution','Compression and stretching',`<p>Apex at FOV 90: 1920×1080 gives H ≈ 105.54°, 1440×1080 gives exactly 89.25°.</p>`],
-['engines','Engine dependence',`<p>Every game has its own set of levers; the table in the Guide lists them.</p>`],
+['resolution','Resolution and levers',`<div class="formula">CS2:      a* = tan(H_target/2) / 0.75
+Valorant: a* = tan(min(H_target,103)/2) / 0.75</div>`],
+['engines','Engine dependence',`<p>Each game exposes a different lever; see the Guide table.</p>`],
 ['blackbars','Black Bars',`<p>Bars remove view; resolution is never replaced.</p>`],
 ['stretched','Valorant Stretched',`<div class="formula">H = min(103, 2·atan(0.75·aspect))</div>`],
-['apex','Apex · resolution model',`<div class="formula">cl_fovScale = 1 + (FOV − 70) · 0.01375
-baseH43     = 70 · cl_fovScale
-V           = vFromH(baseH43, 4/3)
-H           = hFromV(V, aspect)</div>`],
 ['methods','Method mathematics',`<div class="formula">θ(q) = atan( q · tan(FOV/2) )
 ratio = θ_source(q) / θ_target(q)</div>`],
-['generation','Resolution generation',`<div class="formula">a* = tan(H_target/2) / 0.75</div>
-<p>Only CS2 uses the generator: resolution is its sole lever.</p>`],
+['generation','Resolution generation',`<p>Seven pixel classes, three zones each, slider values included where adjustable. Recommendation is chosen by FOV accuracy first.</p>`],
 ['ingame','Built-in game methods',`<p>Each game rescales sensitivity its own way when FOV changes.</p>`],
-['scopes','Scope geometry',`<div class="formula">zoom = (1 / ratio) / native</div>`],
+['scopes','Scope geometry',`<div class="formula">Apex: native = 1 / magnification
+zoom = (1 / ratio) / native</div>`],
 ['axis','Vertical axis',`<div class="formula">geometry: factor = θ(H_ref_16:9, q) / θ(H_actual, q)</div>`],
 ['vertical','Why vertical is not per-scope',`<p>One vertical setting per game.</p>`],
 ['accuracy','Accuracy formula',`<div class="formula">accuracy = 100 − |actual − ideal| / ideal · 100</div>`],
-['games','Game specifics',`<h4>Apex</h4><p>Slider 70–110, verified resolution rules, no vertical setting, scopes unverified.</p>
-<h4>Rust</h4><p>Vertical slider 70–90; axis and scopes unverified.</p>`],
-['glossary','Glossary',`<table><tr><td><b>Anchor q</b></td><td>Screen fraction where speed matches</td></tr></table>`]
+['games','Game specifics',`<h4>Apex</h4><p>Slider 70–110, no vertical setting, seven optics with separate multipliers.</p>`],
+['glossary','Glossary',`<table><tr><td><b>Tolerance</b></td><td>1° — the threshold below which resolution stays untouched</td></tr></table>`]
 ]};
   return lang==='en'?EN:RU;
 }
@@ -2064,38 +1968,37 @@ document.addEventListener('DOMContentLoaded',()=>{
     $('custom-mdv-row').style.display=method()==='customMdv'?'flex':'none';
     updateScopeAvailability();updateMethodNotes();
     refReady=false;hasSavedConfig=false;
-    calStates().forEach(g=>{g.options=[];g.quality=null;g.calDirty=true;g.scopeDirty=true;g.lever=null;});
+    calStates().forEach(g=>{g.options=[];g.quality=null;g.calDirty=true;g.scopeDirty=true;g.plan=null;});
     markStale();renderAll();
   }));
   $('main-mdv-percent').addEventListener('input',()=>{
     if(method()!=='customMdv')return;
     refReady=false;hasSavedConfig=false;
-    calStates().forEach(g=>{g.options=[];g.quality=null;g.lever=null;});
+    calStates().forEach(g=>{g.options=[];g.quality=null;g.plan=null;});
     markStale();refreshReadouts();scheduleSide();
   });
   $('toggle-sync-fov').addEventListener('change',()=>{
     invalidateAll();cloneRef();
-    games.forEach(g=>{g.options=[];g.quality=null;g.lever=null;});
+    games.forEach(g=>{g.options=[];g.quality=null;g.plan=null;});
     renderAll();
   });
   document.querySelectorAll('input[name="fov-sync-mode"]').forEach(r=>r.addEventListener('change',()=>{
     invalidateAll();
     if(fovMode()==='fov_sync')cloneRef();else ref=null;
-    games.forEach(g=>{g.options=[];g.quality=null;g.lever=null;});
+    games.forEach(g=>{g.options=[];g.quality=null;g.plan=null;});
     renderAll();
   }));
   $('target-hfov').addEventListener('input',()=>{
     const v=Number($('target-hfov').value);
     $('target-hfov').classList.toggle('error',!(Number.isInteger(v)&&v>=60&&v<=135));
     refReady=false;hasSavedConfig=false;
-    calStates().forEach(g=>{g.options=[];g.quality=null;g.lever=null;});
+    calStates().forEach(g=>{g.options=[];g.quality=null;g.plan=null;});
     markStale();refreshReadouts();scheduleSide();
   });
   ['toggle-axis','toggle-scopes','toggle-dpi','toggle-export'].forEach(id=>$(id).addEventListener('change',()=>{
     syncAddonBodies();renderAxis();renderScopes();renderExport();updateDpi();
     if(id==='toggle-axis'){hasSavedConfig=false;updateSaveBtn();}
   }));
-  $('dpi-target-select').addEventListener('change',updateDpi);
   $('new-dpi').addEventListener('input',calcDpi);
   $('current-sens').addEventListener('input',calcDpi);
   $('dpi-transfer-btn').addEventListener('click',transferDpi);
