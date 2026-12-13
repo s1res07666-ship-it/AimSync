@@ -89,6 +89,7 @@
             <div class="target-row" id="target-row">
               <label data-i18n="targetFov"></label>
               <input type="number" id="target-hfov" value="103" min="60" max="135" step="1"><span class="unit">°</span>
+              <span class="v-readout"><em data-i18n="targetVfov"></em><b id="target-vfov">--°</b></span>
             </div>
           </div>
           <span class="col-hint" id="fov-mode-note"></span>
@@ -171,12 +172,12 @@
         <div class="actions-sub" data-i18n="readySub"></div>
       </div>
       <div class="actions-btns">
-        <button class="btn btn-primary btn-lg" id="convert-btn"><span data-i18n="sync"></span><span>→</span></button>
+        <button class="btn btn-primary btn-lg" id="convert-btn" data-i18n="sync"></button>
         <button class="btn btn-ghost btn-lg" id="save-config-btn" data-i18n="saveToConfig"></button>
+        <button class="btn btn-ghost btn-lg" id="reset-btn" data-i18n="reset"></button>
       </div>
       <div class="actions-foot">
-        <span data-i18n="enterHint"></span><span>·</span><span data-i18n="delHint"></span><span>·</span>
-        <button class="btn-link" id="reset-btn" data-i18n="reset"></button>
+        <span data-i18n="enterHint"></span><span>·</span><span data-i18n="delHint"></span>
       </div>
     </section>
   </div>
@@ -230,10 +231,10 @@
 <footer class="app-footer">
   <div class="footer-inner">
     <span>AimSync · <span data-i18n="footerTag"></span></span>
-   <div class="footer-links">
-  <a class="footer-link" href="https://discord.gg/mfWySw5FY" target="_blank" rel="noopener">Discord</a>
-  <a class="footer-link" href="https://boosty.to/skarrr" target="_blank" rel="noopener">Boosty</a>
-</div>
+    <div class="footer-links">
+      <a class="footer-link" href="https://discord.gg/mfWySw5FY" target="_blank" rel="noopener noreferrer">Discord</a>
+      <a class="footer-link" href="https://boosty.to/skarrr" target="_blank" rel="noopener noreferrer">☕ Boosty</a>
+    </div>
   </div>
 </footer>
 
