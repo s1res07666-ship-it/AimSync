@@ -11,9 +11,9 @@ savePreset:"Сохранить пресет",generalSettings:"Общие нас�
 transferMethod:"Метод переноса чувствительности",methodSource:"Метод источника",methodCustom:"Пользовательский MDV",
 customMdvPercent:"MDV, % (0–500)",customMdvHint:"Более 100% — точка за пределами экрана.",
 monitorType:"Тип монитора",monitorNote:"В этой версии поддерживается только 16:9.",
-fovSyncTitle:"Синхронизация FOV",targetFov:"Целевой H-FOV",enabled:"Включена",disabled:"Выключена",fovSourceMode:"FOV источника",
-fovNoteFov:"Сначала ползунок FOV при 16:9. Допуск 1°. Если промах больше — подключается разрешение. Источник не изменяется.",
-fovNoteView:"Цель — реальный H-FOV источника. Порядок подбора тот же: ползунок, затем разрешение.",
+fovSyncTitle:"Синхронизация FOV",targetFov:"Целевой H-FOV",targetVfov:"V-FOV",enabled:"Включена",disabled:"Выключена",fovSourceMode:"FOV источника",
+fovNoteFov:"Сначала ползунок FOV при 16:9. Допуск 1°. Если промах больше — подключается разрешение. Точность считается относительно введённого целевого H-FOV.",
+fovNoteView:"Цель — фактический обзор источника. Порядок подбора тот же, точность считается относительно источника.",
 gamesTitle:"Игры и настройки",gamesSub:"Источник, опорное состояние FOV Sync и целевые игры",addGame:"Добавить игру",
 addonsTitle:"Дополнительные настройки",addonsSub:"Открой нужный раздел",
 axisTitle:"Синхронизация осей",axisDesc:"Вертикальная чувствительность · метод основного переноса",
@@ -36,16 +36,6 @@ resMode:"Тип отображения",resolution:"Разрешение",finalR
 bb:"Чёрные полосы",fullscreen:"Полноэкранный режим",stretched:"Stretched",
 cm360:"см/360°",inch360:"дюймы/360°",visibleFov:"Видимый FOV",realH:"Real H-FOV",realV:"Real V-FOV",
 sensAcc:"Точность переноса чувствительности",fovSyncAcc:"Точность синхронизации FOV",
-lever:"Чем достигается цель",
-leverAlready:"ничем — обзор уже совпадает с целью",
-leverFov:"ползунком FOV, разрешение остаётся 16:9",
-leverResolution:"разрешением — выбери качество ниже",
-leverBoth:"ползунком FOV и разрешением — выбери качество ниже",
-leverApprox:"ближайшее достижимое значение",
-leverLocked:"ползунком FOV — в Black Bars разрешение не влияет на обзор",
-leverNoRes:"ползунком FOV — разрешение в этой игре не меняет обзор",
-autoStretched:"Режим автоматически переключён на Stretched: в полноэкранном режиме Valorant обзор не меняется.",
-deviation:"Отклонение H",
 apexLaunchNote:"Чтобы разрешения работали корректно, введите в параметр запуска:",
 apexResErr:"Apex: разрешение вне проверенных правил.",
 importConfig:"Импорт конфига ↗",cancel:"Отмена",parse:"Распознать",apply:"Применить",importPreview:"Распознанные значения:",
@@ -68,11 +58,11 @@ axisUnavailable:"Для этих настроек расчёт недоступ�
 scopeNotVerified:"Расчёт прицелов для этой игры пока не проверен.",scopeNoGeom:"Расчёт прицелов для этой геометрии недоступен.",
 scopeShared:"У этих прицелов общая настройка. Выбери, под какой прицел считать — применить все сразу нельзя.",
 scopeRounded:"Округлено до шага игры.",scopeClamped:"Идеал вне диапазона — показана ближайшая граница.",
-valRoundNote:"Округление до 0.001 по шагу меню.",apexRoundNote:"Множитель округлён до шага 0.01.",
+valRoundNote:"Округление до 0.001 по шагу меню.",
 scopeChosen:"Применён",scopeChoose:"Выбрать",
 available:"Доступна",unavailable:"Недоступна",notCalculated:"Не рассчитывается",
 lockOn:"Участвует в FOV Sync",lockOff:"Не участвует в FOV Sync",afterCalc:"После расчёта",
-footerTag:"Конвертер игровых настроек",referral:"Реферальная система",soon:"Скоро будет доступно",
+footerTag:"Конвертер игровых настроек",
 cfgKicker:"БАЗА НАСТРОЕК СООБЩЕСТВА",cfgTitle:"Конфиги игроков",cfgSub:"Публичные настройки. Нажми «Загрузить», чтобы подставить их в источник.",
 cfgSearch:"Поиск по нику...",cfgAllGames:"Все игры",cfgSortName:"По нику А–Я",cfgSortGame:"По игре",cfgSortSens:"По чувствительности",
 cfgLoad:"Загрузить в источник",cfgLoaded:"Конфиг загружен в источник",cfgEmpty:"Ничего не найдено",
@@ -91,9 +81,9 @@ savePreset:"Save preset",generalSettings:"General settings",generalNote:"Applied
 transferMethod:"Sensitivity transfer method",methodSource:"Source method",methodCustom:"Custom MDV",
 customMdvPercent:"MDV, % (0–500)",customMdvHint:"Above 100% matches a point beyond the screen.",
 monitorType:"Monitor type",monitorNote:"Only 16:9 is supported in this version.",
-fovSyncTitle:"FOV synchronization",targetFov:"Target H-FOV",enabled:"Enabled",disabled:"Disabled",fovSourceMode:"Source FOV",
-fovNoteFov:"FOV slider first at 16:9, tolerance 1°. If the miss is larger, resolution joins in. The source is never changed.",
-fovNoteView:"The goal is the source's real H-FOV. Same order: slider first, then resolution.",
+fovSyncTitle:"FOV synchronization",targetFov:"Target H-FOV",targetVfov:"V-FOV",enabled:"Enabled",disabled:"Disabled",fovSourceMode:"Source FOV",
+fovNoteFov:"FOV slider first at 16:9, tolerance 1°. A larger miss brings resolution in. Accuracy is measured against the target H-FOV you entered.",
+fovNoteView:"The goal is the source's actual view. Same solving order; accuracy is measured against the source.",
 gamesTitle:"Games & settings",gamesSub:"Source, FOV Sync reference state and target games",addGame:"Add game",
 addonsTitle:"Additional settings",addonsSub:"Open the section you need",
 axisTitle:"Axis sync",axisDesc:"Vertical sensitivity · main transfer method",
@@ -116,16 +106,6 @@ resMode:"Display mode",resolution:"Resolution",finalRes:"Final resolution",fov:"
 bb:"Black Bars",fullscreen:"Fullscreen",stretched:"Stretched",
 cm360:"cm/360°",inch360:"inch/360°",visibleFov:"Visible FOV",realH:"Real H-FOV",realV:"Real V-FOV",
 sensAcc:"Sensitivity transfer accuracy",fovSyncAcc:"FOV sync accuracy",
-lever:"How the target is reached",
-leverAlready:"by nothing — the view already matches",
-leverFov:"by the FOV slider, resolution stays 16:9",
-leverResolution:"by resolution — pick a quality below",
-leverBoth:"by the FOV slider and resolution — pick a quality below",
-leverApprox:"closest achievable value",
-leverLocked:"by the FOV slider — Black Bars resolution does not change the view",
-leverNoRes:"by the FOV slider — resolution does not change the view in this game",
-autoStretched:"Display mode switched to Stretched automatically: Valorant fullscreen does not change the view.",
-deviation:"H deviation",
 apexLaunchNote:"For resolutions to work correctly, enter this launch option:",
 apexResErr:"Apex: resolution is outside the verified rules.",
 importConfig:"Import config ↗",cancel:"Cancel",parse:"Parse",apply:"Apply",importPreview:"Recognized values:",
@@ -148,11 +128,11 @@ axisUnavailable:"Calculation unavailable for these settings.",axisNotVerified:"T
 scopeNotVerified:"Scope calculation for this game is not verified yet.",scopeNoGeom:"Scope calculation unavailable for this geometry.",
 scopeShared:"These scopes share one setting. Choose which scope to solve for — they cannot all be applied at once.",
 scopeRounded:"Rounded to the game's step.",scopeClamped:"Ideal outside range — nearest limit shown.",
-valRoundNote:"Rounded to the 0.001 menu step.",apexRoundNote:"Multiplier rounded to the 0.01 step.",
+valRoundNote:"Rounded to the 0.001 menu step.",
 scopeChosen:"Applied",scopeChoose:"Choose",
 available:"Available",unavailable:"Unavailable",notCalculated:"Not calculated",
 lockOn:"Participates in FOV Sync",lockOff:"Excluded from FOV Sync",afterCalc:"After calculation",
-footerTag:"Game settings converter",referral:"Referral system",soon:"Coming soon",
+footerTag:"Game settings converter",
 cfgKicker:"COMMUNITY SETTINGS LIBRARY",cfgTitle:"Player configs",cfgSub:"Public settings. Click “Load” to place them into the source.",
 cfgSearch:"Search by nickname...",cfgAllGames:"All games",cfgSortName:"Nickname A–Z",cfgSortGame:"By game",cfgSortSens:"By sensitivity",
 cfgLoad:"Load into source",cfgLoaded:"Config loaded into source",cfgEmpty:"Nothing found",
@@ -168,7 +148,7 @@ const t=k=>(T[lang][k]??T.ru[k]??k);
 const tt=(ru,en)=>lang==='en'?en:ru;
 
 /* ═════════ ИГРЫ ═════════ */
-const MON=16/9, FOV_TOL=1.0;
+const MON=16/9, FOV_TOL=1.0, QUALITY_TOL=0.05;
 const GAMES={
   cs2:{name:"CS2",minFov:90,maxFov:90,defaultFov:90,fixed:true,dec:6,step:.000001,range:[.0001,100],
     resAffects:true,rule:'any',modes:['black_bars','fullscreen'],sharedScope:true,
@@ -209,13 +189,14 @@ const VAL_SCOPES=[
 const PUBG_SCOPES=[{id:'red-dot',name:'Red Dot / 1×',mag:'1×',h:70},{id:'2x',name:'2×',mag:'2×',h:40},
   {id:'3x',name:'3×',mag:'3×',h:26.6667},{id:'4x',name:'4×',mag:'4×',h:19},{id:'6x',name:'6×',mag:'6×',h:13.3333},
   {id:'8x',name:'8×',mag:'8×',h:10},{id:'15x',name:'15×',mag:'15×',h:6.6667}];
-const APEX_SCOPES=[{id:'holo',name:'1× Holo / Reflex',mag:'1×',zoom:1},
-  {id:'bruiser',name:'2× Bruiser',mag:'2×',zoom:2},{id:'ranger',name:'3× Ranger',mag:'3×',zoom:3},
-  {id:'4x',name:'4× Sniper',mag:'4×',zoom:4},{id:'6x',name:'6× Sniper',mag:'6×',zoom:6},
-  {id:'8x',name:'8× Sniper',mag:'8×',zoom:8},{id:'10x',name:'10× Digital',mag:'10×',zoom:10}];
-const scopeClosed=k=>k==='rust';
-const scopeList=g=>g.key==='cs2'?GAMES.cs2.scopes:g.key==='valorant'?VAL_SCOPES:
-  g.key==='pubg'?PUBG_SCOPES:g.key==='apex'?APEX_SCOPES:[];
+const scopeClosed=k=>['apex','rust'].includes(k);
+const scopeList=g=>g.key==='cs2'?GAMES.cs2.scopes:g.key==='valorant'?VAL_SCOPES:g.key==='pubg'?PUBG_SCOPES:[];
+
+/* ═════════ СТАНДАРТНЫЕ РАЗРЕШЕНИЯ ═════════
+   Реальные sizes мониторов, а не произвольные 16k×9k. */
+const STD_169=[[1152,648],[1280,720],[1600,900],[1920,1080],[2560,1440],[3200,1800],
+  [3840,2160],[5120,2880],[7680,4320],[10240,5760],[15360,8640]];
+const STD_1610=[[1280,800],[1680,1050],[1920,1200],[2560,1600],[3840,2400],[5120,3200],[7680,4800]];
 
 /* ═════════ APEX: ПРАВИЛА РАЗРЕШЕНИЙ (внутренние, каталог не показывается) ═════════ */
 const APEX_RULES={
@@ -380,7 +361,7 @@ function geomError(g,w=g.resW,h=g.resH){
   if(rule==='apex'&&g.resolutionMode!=='black_bars'&&!apexFamily(w,h))return t('apexResErr');
   if(rule==='valorant'){
     if(g.resolutionMode==='gpu_scaling'){if(!valStretchOk(w,h))return t('valStretchErr');}
-    else if(!is169(w,h))return t('valFullErr');
+    else if(g.resolutionMode!=='black_bars'&&!is169(w,h))return t('valFullErr');
   }
   if(g.key==='cs2'&&g.resolutionMode==='black_bars'&&w/h>MON+1e-12)return t('bbResErr');
   return '';
@@ -441,10 +422,32 @@ const geoReady=g=>hasConverted&&!g.dirty;
 const resultReady=g=>geoReady(g)&&!g.issue;
 const calReady=(g,scope=false)=>hasConverted&&!g.calDirty&&(!scope||(!g.scopeDirty&&!g.issue))&&(!isRef(g)||refReady);
 
+/* ═════════ ЦЕЛЬ FOV SYNC ═════════ */
+function enteredTargetH(){
+  const v=Number($('target-hfov').value);
+  return Number.isFinite(v)&&v>=60&&v<=135?v:null;
+}
+function currentGoalH(){
+  if(!fovOn())return null;
+  if(fovMode()==='sync_view'){const s=games[0];return s?Number(M.fovOf(s).h):null;}
+  return enteredTargetH();
+}
+function currentGoalV(){
+  if(!fovOn())return null;
+  if(fovMode()==='sync_view'){const s=games[0];return s?Number(M.fovOf(s).v):null;}
+  const h=enteredTargetH();
+  return h===null?null:M.vFromH(h,MON);
+}
+function updateTargetV(){
+  const el=$('target-vfov');if(!el)return;
+  const h=enteredTargetH();
+  el.textContent=h===null?'--°':fov(M.vFromH(h,MON));
+}
+
 /* ═════════ КЛАССЫ КАЧЕСТВА ═════════ */
 const FHD=1920*1080,K2=2560*1440,QHD=3200*1800,K4=3840*2160,K5=5120*2880,K8=7680*4320;
 const BANDS=[
-  {k:'fhd',min:1000000,max:FHD},{k:'2k',min:FHD+1,max:K2},{k:'qhd',min:K2+1,max:QHD},
+  {k:'fhd',min:500000,max:FHD},{k:'2k',min:FHD+1,max:K2},{k:'qhd',min:K2+1,max:QHD},
   {k:'4k',min:QHD+1,max:K4},{k:'5k',min:K4+1,max:K5},{k:'8k',min:K5+1,max:K8},
   {k:'above',min:K8+1,max:K8*2}];
 const TIERS=['low','medium','high'];
@@ -459,7 +462,7 @@ function zonesOf(band){
 }
 const STD=[[1280,720],[1920,1080],[2560,1440],[3840,2160]];
 
-/* ═════════ FOV SYNC: ПОЛЗУНОК → РАЗРЕШЕНИЕ ═════════ */
+/* ═════════ ПОДБОР FOV ═════════ */
 function sliderSolve(key,goal,aspect){
   const d=GAMES[key];
   let best=d.defaultFov,err=Infinity;
@@ -481,6 +484,39 @@ function aspectSeedsFor(g,goal){
     [4/3,16/10,16/9].forEach(add);
   }
   return seeds;
+}
+/* Когда FOV уже совпадает с целью, разрешение — только выбор качества.
+   Предлагаются реальные стандартные размеры, а не произвольные 16k×9k. */
+function standardOptions(g,goal,srcPx,families){
+  const key=g.key,srcRef=Number(srcPx)>0?Number(srcPx):FHD;
+  const fovValue=GAMES[key].fixed?GAMES[key].defaultFov:sliderSolve(key,goal,MON).fov;
+  const pool=[],seen=new Set();
+  families.forEach(list=>list.forEach(([w,h])=>{
+    const ck=w+'x'+h;if(seen.has(ck))return;seen.add(ck);
+    if(!resolutionAllowed(g,w,h))return;
+    const px=w*h;if(px>BANDS[BANDS.length-1].max)return;
+    const real=M.realFov(key,fovValue,M.transferAspect({...g,resW:w,resH:h}));
+    pool.push({w,h,fov:fovValue,aspect:w/h,realH:real.h,realV:real.v,px,
+      band:bandOf(px),err:Math.abs(real.h-goal),qErr:Math.abs(px-srcRef),gameKey:key});
+  }));
+  if(!pool.length)return null;
+  const byBand=new Map();
+  pool.forEach(o=>{if(!byBand.has(o.band))byBand.set(o.band,[]);byBand.get(o.band).push(o);});
+  const options=[];
+  BANDS.forEach(b=>{
+    const arr=(byBand.get(b.k)||[]).sort((a,c)=>a.px-c.px);
+    if(!arr.length)return;
+    let picks;
+    if(arr.length===1)picks=[[arr[0],'high']];
+    else if(arr.length===2)picks=[[arr[0],'low'],[arr[1],'high']];
+    else picks=[[arr[0],'low'],[arr[Math.floor((arr.length-1)/2)],'medium'],[arr[arr.length-1],'high']];
+    picks.forEach(([o,tier])=>{o.tier=tier;options.push(o);});
+  });
+  const minErr=Math.min(...options.map(o=>o.err));
+  const fit=options.filter(o=>o.err<=minErr+QUALITY_TOL);
+  const selected=(fit.length?fit:options).slice().sort((a,b)=>a.qErr-b.qErr||a.err-b.err||a.px-b.px)[0];
+  options.forEach(o=>{o.recommended=o===selected;});
+  return{selected,options};
 }
 function jointSearch(g,goal,srcPx){
   const key=g.key, fixed=GAMES[key].fixed;
@@ -540,16 +576,10 @@ function jointSearch(g,goal,srcPx){
   });
   if(!options.length)return null;
   const minErr=Math.min(...options.map(o=>o.err));
-  const fit=options.filter(o=>o.err<=minErr+1e-6);
+  const fit=options.filter(o=>o.err<=minErr+QUALITY_TOL);
   const selected=(fit.length?fit:options).slice().sort((a,b)=>a.qErr-b.qErr||a.err-b.err||a.px-b.px)[0];
   options.forEach(o=>{o.recommended=o===selected;});
   return{selected,options};
-}
-function currentGoalH(){
-  if(!fovOn())return null;
-  if(fovMode()==='sync_view'){const s=games[0];return s?Number(M.fovOf(s).h):null;}
-  const v=Number($('target-hfov').value);
-  return Number.isFinite(v)&&v>=60&&v<=135?v:null;
 }
 function qualityContext(g){
   const s=games[0];
@@ -566,39 +596,61 @@ function retainQuality(g,result){
   if(!o){g.quality=null;return result;}
   return{...result,selected:o};
 }
-/* Правило: ползунок при 16:9 → допуск 1° → разрешение → ближайшее достижимое. */
+/* Valorant: выше 103° обзор не поднимается. На потолке — стандартные 16:9.
+   Ниже 103° — Stretched с аспектом 1.45 … 16:9. */
+function planValorant(g,goal,srcPx){
+  const capped=goal>=103-FOV_TOL;
+  if(capped){
+    const state={...g,resolutionMode:'fullscreen'};
+    const gen=retainQuality(g,standardOptions(state,goal,srcPx,[STD_169]));
+    if(!gen)return null;
+    const s=gen.selected;
+    return{fov:103,resW:s.w,resH:s.h,resolutionMode:'fullscreen',options:gen.options,
+      err:s.err,approx:s.err>FOV_TOL,real:{h:s.realH,v:s.realV}};
+  }
+  const state={...g,resolutionMode:'gpu_scaling'};
+  const gen=retainQuality(g,jointSearch(state,goal,srcPx));
+  if(!gen)return null;
+  const s=gen.selected;
+  return{fov:103,resW:s.w,resH:s.h,resolutionMode:'gpu_scaling',options:gen.options,
+    err:s.err,approx:s.err>FOV_TOL,real:{h:s.realH,v:s.realV}};
+}
 function planFovSync(g,goal,srcPx){
   const key=g.key,d=GAMES[key];
   const goalH=Number(goal);
   if(!Number.isFinite(goalH))return null;
+  if(key==='valorant')return planValorant(g,goalH,srcPx);
   const already169=Math.abs(g.resW/g.resH-MON)<1e-9;
   const baseW=already169?g.resW:1920, baseH=already169?g.resH:1080;
-  const attemptMode=key==='valorant'?'fullscreen':g.resolutionMode;
-  const attempt={...g,resW:baseW,resH:baseH,resolutionMode:attemptMode};
+  const attempt={...g,resW:baseW,resH:baseH};
   const A=sliderSolve(key,goalH,M.transferAspect(attempt));
-  const autoNote=key==='valorant'&&attemptMode!==g.resolutionMode;
   if(A.err<=FOV_TOL){
-    return{fov:A.fov,resW:baseW,resH:baseH,resolutionMode:attemptMode,options:[],
-      lever:A.err<1e-6?'already':'fov',err:A.err,approx:false,auto:autoNote,
-      real:M.realFov(key,A.fov,M.transferAspect(attempt))};
+    return{fov:A.fov,resW:baseW,resH:baseH,resolutionMode:g.resolutionMode,options:[],
+      err:A.err,approx:false,real:M.realFov(key,A.fov,M.transferAspect(attempt))};
   }
-  const searchMode=key==='valorant'?'gpu_scaling':g.resolutionMode;
-  const searchState={...g,resolutionMode:searchMode};
+  /* PUBG: ползунок упёрся в потолок — разрешение меняет только вертикаль,
+     поэтому предлагаются стандартные 16:9 и 16:10. */
+  if(key==='pubg'&&g.resolutionMode!=='black_bars'){
+    const gen=retainQuality(g,standardOptions(g,goalH,srcPx,[STD_169,STD_1610]));
+    if(gen){
+      const s=gen.selected;
+      return{fov:s.fov,resW:s.w,resH:s.h,resolutionMode:g.resolutionMode,options:gen.options,
+        err:s.err,approx:s.err>FOV_TOL,real:{h:s.realH,v:s.realV}};
+    }
+  }
+  const searchState={...g};
   if(!M.aspectAffects(searchState)){
-    return{fov:A.fov,resW:baseW,resH:baseH,resolutionMode:attemptMode,options:[],
-      lever:g.resolutionMode==='black_bars'?'locked':'noRes',err:A.err,approx:true,auto:autoNote,
-      real:M.realFov(key,A.fov,M.transferAspect(attempt))};
+    return{fov:A.fov,resW:baseW,resH:baseH,resolutionMode:g.resolutionMode,options:[],
+      err:A.err,approx:true,real:M.realFov(key,A.fov,M.transferAspect(attempt))};
   }
   const gen=retainQuality(g,jointSearch(searchState,goalH,srcPx));
   if(!gen){
-    return{fov:A.fov,resW:baseW,resH:baseH,resolutionMode:attemptMode,options:[],
-      lever:'fov',err:A.err,approx:true,auto:autoNote,real:M.realFov(key,A.fov,M.transferAspect(attempt))};
+    return{fov:A.fov,resW:baseW,resH:baseH,resolutionMode:g.resolutionMode,options:[],
+      err:A.err,approx:true,real:M.realFov(key,A.fov,M.transferAspect(attempt))};
   }
   const s=gen.selected;
-  const usesSlider=!d.fixed&&Math.abs(s.fov-d.defaultFov)>1e-9;
-  return{fov:s.fov,resW:s.w,resH:s.h,resolutionMode:searchMode,options:gen.options,
-    lever:usesSlider?'both':(d.fixed?'resolution':'both'),err:s.err,approx:s.err>FOV_TOL,
-    auto:key==='valorant'&&searchMode!==g.resolutionMode,real:{h:s.realH,v:s.realV}};
+  return{fov:s.fov,resW:s.w,resH:s.h,resolutionMode:g.resolutionMode,options:gen.options,
+    err:s.err,approx:s.err>FOV_TOL,real:{h:s.realH,v:s.realV}};
 }
 
 /* ═════════ ПЕРЕНОС ═════════ */
@@ -618,9 +670,7 @@ function convertSens(src,g){
 function updateFovAcc(g){
   if(!fovOn()){g.fovH=null;g.fovV=null;return;}
   const real=M.fovOf(g);
-  const goalH=currentGoalH();
-  const src=games[0];
-  const goalV=src?M.fovOf(src).v:null;
+  const goalH=currentGoalH(),goalV=currentGoalV();
   g.fovH=Number.isFinite(goalH)?valueAccuracy(goalH,real.h):null;
   g.fovV=Number.isFinite(goalV)?valueAccuracy(goalV,real.v):null;
 }
@@ -658,17 +708,6 @@ function axisRounded(g,i){
   if(!a.exists||!a.verified||!(i>0))return null;
   return Number((Math.round(Math.max(a.min,Math.min(a.max,i))/a.step)*a.step).toFixed(a.dec));
 }
-function axisEffective(g){
-  const a=GAMES[g.key].axis;
-  if(!a.exists)return 1;
-  if(g.key==='pubg'&&a.verified){
-    const n=pubgNative(g,g.fov);if(!(n>0))return null;
-    if(!axisOn())return n;
-    const r=axisRounded(g,axisIdeal(g));return r!==null?n*r:null;
-  }
-  if(!a.verified||!axisOn())return 1;
-  return axisRounded(g,axisIdeal(g));
-}
 
 /* ═════════ ПРИЦЕЛЫ ═════════ */
 function scopeGeomOk(g){
@@ -704,17 +743,12 @@ function ratioScope(g,scope){
     const v=M.vFromH(scope.baseH43,4/3);
     optic={h:M.hFromV(v,M.transferAspect(g)),v};
     lo=.01;hi=3;step=1e-7;dec=7;
-  }else if(g.key==='valorant'){
+  }else{
     native=scope.hFov/GAMES.valorant.defaultFov;
     const sc=Math.tan(rad(hipH)/2)/Math.tan(rad(103)/2);
     optic={h:Math.abs(hipH-103)<1e-10?scope.hFov:deg(2*Math.atan(Math.tan(rad(scope.hFov)/2)*sc)),
       v:M.vFromH(scope.hFov,MON)};
     lo=.01;hi=10;step=.001;dec=3;
-  }else{
-    native=1/scope.zoom;
-    const oh=deg(2*Math.atan(Math.tan(rad(hipH)/2)/scope.zoom));
-    optic={h:oh,v:M.vFromH(oh,M.transferAspect(g))};
-    lo=.1;hi=2;step=.01;dec=2;
   }
   const hip={h:hipH,v:g.key==='valorant'?M.vFromH(103,MON):hipR.v};
   const r=scopeRatio(hip,optic);
@@ -818,19 +852,6 @@ function accBox(g,p){
     '<span class="acc-pair"><span><em>H:</em><span id="'+p+'-fh" style="color:'+accColor(g.fovH)+'">'+acc(g.fovH)+'</span></span>'+
     '<span><em>V:</em><span id="'+p+'-fv" style="color:'+accColor(g.fovV)+'">'+acc(g.fovV)+'</span></span></span></div></div>';
 }
-function leverHTML(g){
-  const p=g.plan;
-  const lever=p?p.lever:(g===games[0]?'source':(fovOn()&&!g.participates&&!isRef(g)?'off':'fov'));
-  const label=lever==='source'?t('leverAlready'):
-    lever==='off'?t('lockOff'):t('lever'+lever.charAt(0).toUpperCase()+lever.slice(1));
-  const approx=p&&p.approx;
-  let extra='';
-  if(p&&Number.isFinite(p.err)&&p.err>1e-9)
-    extra+='<span class="dev">'+t('deviation')+': '+num(Number(p.err.toFixed(6)))+'°</span>';
-  if(p&&p.auto)extra+='<span class="dev">'+t('autoStretched')+'</span>';
-  return '<div class="lever-line'+(approx?' approx':'')+'" id="'+pfx(g)+'-lever"><b>'+
-    t('lever')+':</b> '+(approx?t('leverApprox')+' · ':'')+label+extra+'</div>';
-}
 function launchHTML(g,p){
   const l=GAMES[g.key].launch;
   if(!l)return '';
@@ -881,7 +902,7 @@ function renderGames(){
       '<div class="fgroup"><label>'+t('resMode')+'<button class="help-btn" data-help="resmode">i</button></label>'+
       ddHTML(g.id+'-mode',modeItems(g).find(m=>m.value===g.resolutionMode)?.label||t('fullscreen'))+
       '<span class="hint err" id="'+g.id+'-gerr" style="display:none"></span></div>'+
-      resField+fovField+launchHTML(g,g.id)+(sync?leverHTML(g):'')+infoBox(g.id)+(!isMain?accBox(g,g.id):'');
+      resField+fovField+launchHTML(g,g.id)+infoBox(g.id)+(!isMain?accBox(g,g.id):'');
     grid.appendChild(card);cards.push({g,card});
   });
   if(sync&&fovMode()==='fov_sync'&&ref&&games[0]){
@@ -904,7 +925,7 @@ function renderGames(){
         :'<div class="irow"><input type="number" id="ref-rw" value="'+g.resW+'"><input type="number" id="ref-rh" value="'+g.resH+'"></div>')+'</div>'+
       '<div class="fgroup"><label>'+(d.fixed?t('fov'):t('finalFov'))+'</label><input type="number" id="ref-fov" value="'+(ready?g.fov:'')+'" disabled class="out">'+
       '<span class="hint">'+t('range')+': '+d.minFov+'–'+d.maxFov+'</span></div>'+
-      launchHTML(g,'ref')+leverHTML(g)+infoBox('ref')+accBox(g,'ref');
+      launchHTML(g,'ref')+infoBox('ref')+accBox(g,'ref');
     const mainCard=grid.children[0];
     grid.insertBefore(card,mainCard?mainCard.nextSibling:null);
     bindRefCard(card);
@@ -926,7 +947,7 @@ function bindCard(g,card){
   });
   dd(g.id+'-mode',modeItems(g),it=>{
     g.resolutionMode=it.value;g.quality=null;g.options=[];g.plan=null;
-    if(g.key==='valorant'&&it.value!=='gpu_scaling'&&!is169(g.resW,g.resH)){g.resW=1920;g.resH=1080;}
+    if(g.key==='valorant'&&it.value!=='gpu_scaling'&&it.value!=='black_bars'&&!is169(g.resW,g.resH)){g.resW=1920;g.resH=1080;}
     markStale(g);renderAll();
   });
   bindResDropdown(g);
@@ -983,7 +1004,7 @@ function bindRefCard(card){
   const g=ref;
   dd('ref-mode',modeItems(g),it=>{
     g.resolutionMode=it.value;g.quality=null;g.options=[];g.plan=null;refReady=false;
-    if(g.key==='valorant'&&it.value!=='gpu_scaling'&&!is169(g.resW,g.resH)){g.resW=1920;g.resH=1080;}
+    if(g.key==='valorant'&&it.value==='fullscreen'&&!is169(g.resW,g.resH)){g.resW=1920;g.resH=1080;}
     markStale(g);renderAll();});
   if(g.options?.length){
     dd('ref-res',resItems(g,g.options),it=>{
@@ -1016,6 +1037,7 @@ function recalcAfterChoice(g){
   renderGames();renderAxis();renderScopes();renderExport();updateDpi();updateSaveBtn();
 }
 function refreshReadouts(){
+  updateTargetV();
   calStates().forEach(g=>{
     const p=pfx(g),isSource=g===games[0];
     const ready=isRef(g)?(refReady&&resultReady(g)):(isSource||resultReady(g));
@@ -1028,8 +1050,6 @@ function refreshReadouts(){
     set('vis',showGeo?fov(vis.h):'--°');
     set('realh',showGeo?fov(real.h):'--°');
     set('realv',showGeo?fov(real.v):'--°');
-    const lv=$(p+'-lever');
-    if(lv)lv.outerHTML=leverHTML(g);
     if(!isSource){
       const sa=ready?g.sensAcc:null;
       const saEl=$(p+'-sa');
@@ -1144,7 +1164,6 @@ function renderScopes(){
       if(r)g.scopeCalcs[s.id]=r;
       const setting=g.key==='cs2'?'Console → zoom_sensitivity_ratio':
         g.key==='pubg'?'Per-scope sensitivity':
-        g.key==='apex'?'Per Optic ADS Sensitivity':
         (s.group==='ADS'?'ADS Sensitivity Multiplier':'Scoped Sensitivity Multiplier');
       const value=r?(g.key==='pubg'?num(r.applied):num(r.zoom)):'';
       const item=document.createElement('div');
@@ -1162,7 +1181,6 @@ function renderScopes(){
       card.appendChild(item);
     });
     if(g.key==='valorant')note(t('valRoundNote'));
-    if(g.key==='apex')note(t('apexRoundNote'));
     grid.appendChild(card);
   });
   grid.querySelectorAll('[data-choose]').forEach(b=>b.addEventListener('click',()=>{
@@ -1256,8 +1274,7 @@ function validateAll(){
     if(ge)return{msg:name+': '+ge,el:$(g.id+'-rw')};
   }
   if(fovOn()&&fovMode()==='fov_sync'){
-    const v=Number($('target-hfov').value);
-    if(!Number.isInteger(v)||v<60||v>135)return{msg:t('targetFov')+': 60–135',el:$('target-hfov')};
+    if(enteredTargetH()===null)return{msg:t('targetFov')+': 60–135',el:$('target-hfov')};
     if(ref){
       const rd=$('ref-dpi'),n=rd?Number(rd.value):ref.dpi;
       if(!(n>=100&&n<=25600))return{msg:t('refTitle')+': '+t('errDpi'),el:rd};
@@ -1322,7 +1339,7 @@ function renderAll(){
   if(fovOn()&&fovMode()==='fov_sync'&&(!ref||ref.id!=='ref-'+games[0]?.id))cloneRef();
   if(!fovOn()||fovMode()!=='fov_sync'){ref=null;refReady=false;}
   renderGames();renderAxis();renderScopes();renderExport();
-  updateDpi();updateScopeAvailability();updateFovChip();updateMethodNotes();updateSaveBtn();
+  updateDpi();updateScopeAvailability();updateFovChip();updateMethodNotes();updateSaveBtn();updateTargetV();
 }
 function updateScopeAvailability(){
   const is360=method()==='360',tg=$('toggle-scopes'),ad=$('scopes-addon');
@@ -1337,6 +1354,7 @@ function updateFovChip(){
   $('target-row').classList.toggle('active',fovOn()&&fovMode()==='fov_sync');
   const n=$('fov-mode-note');n.textContent=fovMode()==='sync_view'?t('fovNoteView'):t('fovNoteFov');
   n.style.display=fovOn()?'block':'none';
+  updateTargetV();
 }
 function updateMethodNotes(){
   const n=$('source-method-note');if(!n)return;
@@ -1432,7 +1450,7 @@ const store={
   get(k,f){try{const v=localStorage.getItem(k);return v===null?f:JSON.parse(v);}catch{return f;}},
   set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true;}catch{return false;}}
 };
-const PRESET_VERSION=8;
+const PRESET_VERSION=12;
 function capturePreset(){
   const rawInputs={},inputErrors={};
   document.querySelectorAll('#games-grid input,#axis-grid input,#scopes-grid input').forEach(inp=>{
@@ -1714,41 +1732,42 @@ function docs(){
 <tr><td>MDV 100%</td><td>Вертикаль на 100% высоты.</td></tr>
 <tr><td>Метод источника</td><td>CS2 → 4:3 (75%), Valorant и PUBG → 16:9 (100%).</td></tr>
 <tr><td>Пользовательский MDV</td><td>Любая вертикальная точка 0–500%.</td></tr></table>`],
-['fovsync','FOV Sync · порядок подбора',`<p>Синхронизация идёт строго по шагам:</p>
-<ol><li><b>Ползунок FOV при 16:9.</b> Подбирается значение внутриигрового FOV, дающее нужный реальный H-FOV. Разрешение остаётся 16:9.</li>
-<li><b>Допуск 1°.</b> Если расхождение не больше градуса — результат принят, разрешение не трогается.</li>
-<li><b>Разрешение.</b> Если промах больше градуса и разрешение влияет на обзор — подключается подбор разрешения вместе с ползунком.</li>
-<li><b>Ближайшее достижимое.</b> Если точное попадание невозможно ни ползунком, ни разрешением, берётся максимально близкий H-FOV и это помечается в карточке.</li></ol>
-<p>Строка <b>«Чем достигается цель»</b> показывает, какой шаг сработал, и величину отклонения.</p>
-<div class="callout"><b>Valorant.</b> В полноэкранном режиме разрешение меняет только качество картинки — обзор всегда 103°. Поэтому при цели ниже 103° режим автоматически переключается на <b>Stretched</b>, где аспект действительно меняет горизонталь. Об этом появляется отдельная пометка.</div>
-<p>Когда разрешение участвует, список содержит <b>семь классов по три качества</b>, включая «Выше 8K». Строка <b>★ Рекомендуемое</b> выбирается сначала по точности FOV, затем по близости к качеству источника. Выбор запоминается между пересчётами.</p>`],
-['syncview','FOV источника',`<p>Цель берётся из фактического обзора источника — его Real H-FOV. Дальше работает тот же порядок: ползунок при 16:9, допуск 1°, затем разрешение, затем ближайшее достижимое.</p>
-<p>Точность показывается раздельно: <b>H</b> — насколько совпала горизонталь, <b>V</b> — насколько совпала вертикаль. Вертикаль сейчас только отображается, подбор по ней не выполняется.</p>`],
-['accuracy','Две разные точности',`<p><b>Точность переноса чувствительности</b> — одно число. Сравнивает идеальную см/360 с той, которая получилась после округления сенсы до шага игры.</p>
-<p><b>Точность синхронизации FOV</b> — два числа, <code>H:</code> и <code>V:</code>. Показывает, насколько реальные углы обзора цели совпали с целевыми.</p>`],
+['fovsync','FOV Sync · порядок подбора',`<ol><li><b>Ползунок FOV при 16:9.</b> Разрешение остаётся 16:9.</li>
+<li><b>Допуск 1°.</b> В пределах градуса результат принят, разрешение не трогается.</li>
+<li><b>Разрешение.</b> Больший промах подключает подбор разрешения.</li>
+<li><b>Ближайшее достижимое.</b> Если точное попадание невозможно, берётся ближайший H-FOV.</li></ol>
+<p>Справа от поля целевого H-FOV сразу показан соответствующий <b>V-FOV</b> на мониторе 16:9.</p>
+<div class="callout ok"><b>Когда FOV уже совпадает.</b> Если цель равна собственному углу игры — например 103° у Valorant — подбирать нечего. Разрешение становится <b>выбором качества</b>, и в списке предлагаются только <b>реальные стандартные размеры 16:9</b>: 1280×720, 1600×900, 1920×1080, 2560×1440, 3200×1800, 3840×2160, 5120×2880, 7680×4320 и выше. Произвольные размеры вида 1840×1035 не выдаются.</div>
+<div class="callout"><b>Valorant ниже 103°.</b> Разрешением обзор можно только уменьшить, поэтому включается <b>Stretched</b> с аспектом 1.45 … 16:9 — там уже нужен точный подбор.</div>
+<div class="callout"><b>PUBG.</b> Ползунок упирается в 103°. Выше цели нет, поэтому предлагаются стандартные <b>16:9 и 16:10</b> — можно выбрать любое.</div>
+<h4>Рекомендация по качеству</h4>
+<p>Строка <b>★ Рекомендуемое</b> выбирается среди уже подобранных вариантов по <b>близости числа пикселей к источнику</b>. При источнике 1920×1080 рекомендацией будет 1920×1080.</p>`],
+['syncview','FOV источника',`<p>Цель берётся из фактического обзора источника — его Real H-FOV. Дальше работает тот же порядок: ползунок при 16:9, допуск 1°, затем разрешение, затем ближайшее достижимое.</p>`],
+['accuracy','Что с чем сравнивается',`<p><b>Точность переноса чувствительности</b> — одно число: идеальная см/360 против полученной после округления сенсы до шага игры.</p>
+<p><b>Точность синхронизации FOV</b> — два числа, <code>H:</code> и <code>V:</code>. Эталон зависит от режима:</p>
+<table><tr><th>Режим</th><th>Эталон H</th><th>Эталон V</th></tr>
+<tr><td>FOV Sync</td><td>введённый целевой H-FOV</td><td>V, который получается из этого H на мониторе 16:9</td></tr>
+<tr><td>FOV источника</td><td>Real H-FOV источника</td><td>Real V-FOV источника</td></tr></table>`],
 ['axis','Синхронизация осей',`<ul><li><b>CS2</b> — <code>sensitivity_y_scale</code>, 0.1–2, шаг 0.000001.</li>
-<li><b>PUBG</b> — Vertical Sensitivity, 0–2, шаг 0.01; при 16:10 игра применяет собственную коррекцию.</li>
+<li><b>PUBG</b> — Vertical Sensitivity, 0–2, шаг 0.01.</li>
 <li><b>Valorant</b> и <b>Apex Legends</b> — отдельной настройки нет.</li>
 <li><b>Rust</b> — настройка есть, расчёт не выполняется.</li></ul>`],
 ['scopes','Синхронизация прицелов',`<p>Для каждого прицела показаны его H-FOV, V-FOV и см/360.</p>
-<ul><li><b>CS2</b> — <code>zoom_sensitivity_ratio</code>, шаг 0.0000001, диапазон 0.01–3. Настройка общая: кнопка <b>Выбрать</b> помечает, под какой прицел считать.</li>
+<ul><li><b>CS2</b> — <code>zoom_sensitivity_ratio</code>, шаг 0.0000001, диапазон 0.01–3.</li>
 <li><b>Valorant</b> — две группы: ADS и Scoped, шаг 0.001, диапазон 0.01–10.</li>
-<li><b>PUBG</b> — отдельная целая чувствительность на прицел, включая 15×.</li>
-<li><b>Apex Legends</b> — Per Optic ADS Sensitivity на каждую оптику, шаг 0.01, диапазон 0.1–2.</li>
-<li><b>Rust</b> — множители не проверены, расчёт закрыт.</li></ul>`],
-['dpi','Калькулятор DPI',`<p>Работает <b>только с источником</b>. Пересчёт идёт от его см/360, поэтому перенос в цели не нарушается.</p>
-<p>Кнопка <b>Перенести в источник</b> активна, пока результат соответствует текущим настройкам. После переноса результаты помечаются устаревшими.</p>`],
-['presets','Пресеты, импорт и экспорт',`<p>Пресет хранит игры, опорное состояние, метод, сырые значения полей, ошибки, состояние DPI, раскрытые конфиги, вкладку и прокрутку. Старые форматы обновляются автоматически.</p>
-<p><b>Сохранить в конфиг</b> открывает блок экспорта: по файлу на игру, с осью, прицелами и параметром запуска там, где он нужен.</p>`],
-['configs','Конфиги',`<p>Фильтр по категории, игре и нику; сортировка по нику, игре или чувствительности. Кнопка <b>Загрузить в источник</b> подставляет конфиг в первую карточку.</p>`],
-['games','Игры и режимы',`<ul><li><b>CS2</b> — Fullscreen и Black Bars; в полосах разрешение не может быть шире монитора.</li>
+<li><b>PUBG</b> — отдельная целая чувствительность на прицел, включая 15×.</li></ul>
+<div class="callout"><b>Apex Legends и Rust.</b> Внутренние множители прицелов ещё не рассчитаны, поэтому блок закрыт.</div>`],
+['dpi','Калькулятор DPI',`<p>Работает <b>только с источником</b>. Пересчёт идёт от его см/360, поэтому перенос в цели не нарушается.</p>`],
+['presets','Пресеты, импорт и экспорт',`<p>Пресет хранит игры, опорное состояние, метод, сырые значения полей, ошибки, состояние DPI, раскрытые конфиги, вкладку и прокрутку.</p>
+<p><b>Сохранить в конфиг</b> открывает блок экспорта: по файлу на игру.</p>`],
+['configs','Конфиги',`<p>Фильтр по категории, игре и нику; сортировка по нику, игре или чувствительности.</p>`],
+['games','Игры и режимы',`<ul><li><b>CS2</b> — Fullscreen и Black Bars.</li>
 <li><b>Valorant</b> — Fullscreen только 16:9, Stretched 1.45 … 16:9, Black Bars.</li>
 <li><b>PUBG</b> — только точные 16:9 или 16:10.</li>
-<li><b>Apex</b> — разрешения по проверенным правилам, с параметром запуска.</li>
+<li><b>Apex</b> — разрешения по проверенным правилам.</li>
 <li><b>Rust</b> — геометрия от разрешения не зависит.</li></ul>`],
-['faq','Частые вопросы',`<h4>Почему разрешение не поменялось?</h4><p>Ползунок FOV попал в цель с точностью до градуса — по правилу разрешение в этом случае не трогается.</p>
-<h4>Почему Valorant переключился на Stretched?</h4><p>В полноэкранном режиме его обзор всегда 103°, и цель ниже 103° там недостижима.</p>
-<h4>Почему значение красное?</h4><p>Оно вне диапазона игры; в предупреждении указан допустимый целочисленный DPI.</p>`]
+['faq','Частые вопросы',`<h4>Почему у Valorant обычные 16:9?</h4><p>Цель 103° совпадает с его собственным углом, подбирать нечего — остаётся выбрать качество.</p>
+<h4>Почему рекомендация 1920×1080?</h4><p>Это ближайший по числу пикселей стандартный размер к источнику.</p>`]
 ],theory:[
 ['sens','Чувствительность и движок',`<table><tr><th>Игра</th><th>Модель</th></tr>
 <tr><td>CS2 / Apex</td><td>yaw 0.022°</td></tr><tr><td>Valorant</td><td>yaw 0.07°</td></tr>
@@ -1757,99 +1776,88 @@ function docs(){
 ['cm360','см/360',`<div class="formula">см/360 = 914.4 / (S · DPI · yaw)
 PUBG:  K · b^(25 − S) / (DPI · F/103)
 Rust:  609600 / (S · DPI · FOV)</div>`],
-['dpi','DPI и eDPI',`<p>Смена DPI вдвое требует деления чувствительности вдвое. Калькулятор сравнивает оба соседних значения на сетке игры по фактическому см/360.</p>`],
+['dpi','DPI и eDPI',`<p>Смена DPI вдвое требует деления чувствительности вдвое.</p>`],
 ['fov','Внутриигровой FOV против Real H/V',`<div class="formula">H = 2·atan( tan(V/2) · aspect )
-V = 2·atan( tan(H/2) / aspect )</div>
-<p>CS2 хранит горизонталь 90° при 4:3. Valorant — 103° при 16:9 с потолком. Rust задаёт точную вертикаль. Apex переводит ползунок через <code>cl_fovScale = 1 + (FOV−70)·0.01375</code>.</p>`],
-['aspect','Соотношение сторон',`<p>Монитор зафиксирован как 16:9; все якоря методов определены относительно него.</p>`],
+V = 2·atan( tan(H/2) / aspect )</div>`],
+['aspect','Соотношение сторон',`<div class="formula">V_эталон = 2·atan( tan(H_цель/2) / (16/9) )</div>`],
 ['resolution','Разрешение и рычаги',`<div class="formula">CS2:      a* = tan(H_цель/2) / 0.75
-Valorant: a* = tan(min(H_цель,103)/2) / 0.75,  a ∈ [1.45, 16/9]</div>
-<p>CS2 при FOV 90: 1920×1080 даёт H ≈ 106.26°, 1280×960 — ровно 90°. Valorant в Stretched при аспекте 1.45 даёт H ≈ 94.806°, при 16/9 — 103°.</p>
-<p>Apex при FOV 90: 1920×1080 даёт H ≈ 105.54°, 1440×1080 — ровно 89.25°.</p>`],
+Valorant: H = min(103, 2·atan(0.75·aspect))</div>
+<p>У Valorant любой аспект 16:9 даёт ровно 103°. Поэтому при цели 103° разрешение — только качество, и берутся реальные стандартные размеры.</p>`],
 ['engines','Зависимость от движка',`<table><tr><th>Игра</th><th>Рычаг обзора</th></tr>
-<tr><td>CS2</td><td>аспект разрешения; ползунок фиксирован</td></tr>
+<tr><td>CS2</td><td>аспект разрешения</td></tr>
 <tr><td>Valorant Fullscreen</td><td>нет — H всегда 103°</td></tr>
-<tr><td>Valorant Stretched</td><td>аспект разрешения</td></tr>
-<tr><td>PUBG</td><td>ползунок = точная горизонталь</td></tr>
-<tr><td>Apex</td><td>ползунок задаёт вертикаль, аспект — горизонталь</td></tr>
-<tr><td>Rust</td><td>ползунок задаёт вертикаль</td></tr></table>`],
-['blackbars','Чёрные полосы',`<p>Полосы убирают обзор: геометрия переноса считается по монитору, разрешение не подменяется и не может быть шире монитора.</p>`],
-['stretched','Valorant Stretched',`<div class="formula">H = min(103, 2·atan(0.75·aspect))
-V = vFromH(103, 16/9)</div>
-<p>Аспект 1.45 … 16:9. Горизонталь растёт с аспектом и упирается в 103° около 1.6762.</p>`],
+<tr><td>Valorant Stretched</td><td>аспект, только вниз от 103°</td></tr>
+<tr><td>PUBG</td><td>ползунок 80–103</td></tr>
+<tr><td>Apex</td><td>ползунок и аспект</td></tr>
+<tr><td>Rust</td><td>ползунок вертикали</td></tr></table>`],
+['blackbars','Чёрные полосы',`<p>Полосы убирают обзор; геометрия переноса считается по монитору.</p>`],
+['stretched','Valorant Stretched',`<div class="formula">aspect ∈ [1.45, 16/9]</div>`],
 ['methods','Математика методов',`<div class="formula">θ(q) = atan( q · tan(FOV/2) )
-ratio = θ_source(q) / θ_target(q)
-см/360_цели = см/360_источника · ratio</div>
-<p>MDV переводится в горизонтальный якорь умножением на 9/16.</p>`],
-['generation','Генерация разрешений',`<p>Каждый из семи классов пикселей делится на три равные зоны. В каждой перебираются целые высоты и ближайшие целые ширины вокруг идеального аспекта, а для игр с ползунком — ещё и все значения ползунка. Выбирается пара с минимальной ошибкой реального H-FOV.</p>
-<p>Рекомендация выбирается <b>сначала по точности FOV</b>, затем по близости числа пикселей к источнику.</p>`],
-['ingame','Встроенные методы игр',`<p>Каждая игра по-своему пересчитывает чувствительность при смене FOV: CS2 через zoom ratio, Valorant через группы ADS/Scoped, PUBG через отдельные значения, Apex через per-optic множитель, Rust — FOV прямо в формуле.</p>`],
+ratio = θ_source(q) / θ_target(q)</div>`],
+['generation','Генерация и рекомендация',`<p>Когда FOV уже совпадает с целью, список собирается из <b>реальных стандартных размеров</b> и группируется по семи классам качества. Когда нужен точный подбор аспекта — перебираются целые размеры вокруг идеального отношения.</p>
+<div class="formula">рекомендация = argmin |pixels − pixels_источника|
+среди вариантов с err ≤ min_err + 0.05°</div>`],
+['ingame','Встроенные методы игр',`<p>Каждая игра по-своему пересчитывает чувствительность при смене FOV.</p>`],
 ['scopes','Геометрия прицелов',`<div class="formula">CS2:      native = baseH43 / 90
 Valorant: native = hFov / 103
-Apex:     native = 1 / magnification
 zoom = (1 / ratio) / native</div>`],
-['axis','Вертикальная ось',`<div class="formula">geometry: factor = θ(H_эталон_16:9, q) / θ(H_факт, q)
-PUBG:     factor = желаемое / нативное</div>`],
-['vertical','Почему вертикаль нельзя задать по прицелам',`<p>Одна настройка на игру; у разных прицелов разные углы, значит и требуемая компенсация разная.</p>`],
+['axis','Вертикальная ось',`<div class="formula">geometry: factor = θ(H_эталон_16:9, q) / θ(H_факт, q)</div>`],
+['vertical','Почему вертикаль нельзя задать по прицелам',`<p>Одна настройка на игру.</p>`],
 ['accuracy','Как считается точность',`<div class="formula">точность = 100 − |факт − идеал| / идеал · 100</div>`],
-['games','Особенности игр',`<h4>CS2</h4><p>Фиксированные 90° при 4:3, одна настройка прицелов, ось с шагом 0.000001.</p>
-<h4>Valorant</h4><p>Фиксированные 103°, вертикальной настройки нет, две группы множителей.</p>
-<h4>PUBG</h4><p>Ползунок — точная горизонталь 80–103, целая чувствительность, семь прицелов.</p>
-<h4>Apex</h4><p>Ползунок 70–110, вертикальной настройки нет, семь оптик с отдельными множителями.</p>
-<h4>Rust</h4><p>Вертикальный ползунок 70–90; ось и прицелы не проверены.</p>`],
-['glossary','Словарь',`<table><tr><td><b>Якорь q</b></td><td>Точка экрана, где скорость совпадает</td></tr>
-<tr><td><b>Опорное состояние</b></td><td>Независимая копия источника в синхронизированной геометрии</td></tr>
-<tr><td><b>Допуск</b></td><td>1° — порог, при котором разрешение не подключается</td></tr></table>`]
+['games','Особенности игр',`<h4>Valorant</h4><p>Потолок 103°, при цели 103° — стандартные 16:9.</p>
+<h4>PUBG</h4><p>Ползунок 80–103, семейства 16:9 и 16:10.</p>
+<h4>Apex</h4><p>Ползунок 70–110, прицелы не рассчитаны.</p>`],
+['glossary','Словарь',`<table><tr><td><b>Допуск</b></td><td>1° — порог подключения разрешения</td></tr>
+<tr><td><b>Качество</b></td><td>число пикселей; рекомендация ближе к источнику</td></tr></table>`]
 ]};
   const EN={guide:[
 ['start','Quick start',`<ol><li>Set your current game in the <b>Source</b> card.</li><li>Add targets.</li>
 <li>Pick one <b>transfer method</b>.</li><li>Optionally enable <b>FOV sync</b>.</li><li>Press <b>Synchronize</b>.</li></ol>`],
-['interface','Interface and hints',`<p>The <code>i</code> icon opens the matching section. <b>Enter</b> synchronizes, <b>Del</b> resets. Five values are shown with full digits.</p>`],
+['interface','Interface and hints',`<p>The <code>i</code> icon opens the matching section. <b>Enter</b> synchronizes, <b>Del</b> resets.</p>`],
 ['methods','Transfer methods',`<table><tr><th>Method</th><th>What matches</th></tr>
 <tr><td>360° Distance</td><td>Physical turn distance</td></tr><tr><td>MD 0%</td><td>Screen center</td></tr>
 <tr><td>MDH 75%</td><td>75% of 16:9 width</td></tr><tr><td>MDH 100%</td><td>Screen edge</td></tr>
 <tr><td>MDV 100%</td><td>Vertical axis</td></tr><tr><td>Source method</td><td>Source game's native format</td></tr>
 <tr><td>Custom MDV</td><td>Any vertical anchor 0–500%</td></tr></table>`],
-['fovsync','FOV Sync · solving order',`<ol><li><b>FOV slider at 16:9.</b> Resolution stays 16:9.</li>
-<li><b>1° tolerance.</b> Within a degree the result is accepted and resolution is untouched.</li>
-<li><b>Resolution.</b> A larger miss brings resolution into the search, together with the slider.</li>
-<li><b>Closest achievable.</b> If neither can hit the target, the nearest H-FOV is used and flagged.</li></ol>
-<div class="callout"><b>Valorant.</b> Fullscreen only changes image quality — the view is always 103°. For lower targets the mode switches to <b>Stretched</b> automatically, with a visible note.</div>`],
-['syncview','Source FOV',`<p>The goal is the source's real H-FOV, then the same order applies. H and V accuracy are reported separately; V is displayed only.</p>`],
-['accuracy','Two different accuracies',`<p><b>Sensitivity transfer accuracy</b> is a single number. <b>FOV sync accuracy</b> is two numbers, H and V.</p>`],
-['axis','Axis sync',`<p>CS2 and PUBG are calculated. Valorant and Apex have no such setting. Rust has it but is not calculated.</p>`],
-['scopes','Scope sync',`<p>CS2, Valorant, PUBG and Apex are all calculated. Apex uses Per Optic ADS Sensitivity, step 0.01, range 0.1–2. Rust stays closed.</p>`],
-['dpi','DPI calculator',`<p>Works with the <b>source only</b>, so target transfers are never disturbed.</p>`],
-['presets','Presets, import and export',`<p>Presets store the full state and migrate older formats. <b>Save to config</b> unlocks the export block.</p>`],
-['configs','Configs',`<p>Filter by category, game and nickname; load into the source card.</p>`],
-['games','Games and modes',`<p>Valorant fullscreen is 16:9 only, Stretched is 1.45 … 16:9. PUBG accepts exact 16:9/16:10. Rust ignores resolution.</p>`],
-['faq','FAQ',`<h4>Resolution unchanged?</h4><p>The slider hit the target within a degree.</p>
-<h4>Valorant switched to Stretched?</h4><p>Fullscreen cannot reach a target below 103°.</p>`]
+['fovsync','FOV Sync · solving order',`<ol><li>FOV slider at 16:9.</li><li>1° tolerance.</li>
+<li>Resolution joins on a larger miss.</li><li>Closest achievable otherwise.</li></ol>
+<div class="callout ok"><b>When the FOV already matches.</b> If the target equals the game's own angle — 103° for Valorant — nothing needs solving. Resolution becomes a <b>quality choice</b> and only <b>real standard 16:9 sizes</b> are offered: 1280×720, 1600×900, 1920×1080, 2560×1440, 3200×1800, 3840×2160, 5120×2880, 7680×4320 and above. Arbitrary sizes like 1840×1035 are never produced.</div>
+<div class="callout"><b>Valorant below 103°.</b> Resolution can only lower the view, so <b>Stretched</b> is used with aspect 1.45 … 16:9.</div>
+<div class="callout"><b>PUBG.</b> The slider caps at 103°; standard <b>16:9 and 16:10</b> are offered.</div>
+<p><b>★ Recommended</b> is the option whose pixel count is closest to the source.</p>`],
+['syncview','Source FOV',`<p>The goal is the source's real H-FOV, then the same order applies.</p>`],
+['accuracy','What is compared with what',`<p>Sensitivity transfer accuracy is one number; FOV sync accuracy is H and V, referenced to the entered target or to the source depending on mode.</p>`],
+['axis','Axis sync',`<p>CS2 and PUBG are calculated. Valorant and Apex have no setting. Rust is not calculated.</p>`],
+['scopes','Scope sync',`<p>CS2, Valorant and PUBG are calculated. Apex and Rust stay closed.</p>`],
+['dpi','DPI calculator',`<p>Source only.</p>`],
+['presets','Presets, import and export',`<p>Presets store the full state; Save to config unlocks export.</p>`],
+['configs','Configs',`<p>Filter and load into the source card.</p>`],
+['games','Games and modes',`<p>Valorant fullscreen is 16:9 only; Stretched is 1.45 … 16:9. PUBG accepts exact 16:9/16:10.</p>`],
+['faq','FAQ',`<h4>Why plain 16:9 for Valorant?</h4><p>The 103° target equals its own angle, so only quality remains to choose.</p>`]
 ],theory:[
 ['sens','Sensitivity and engines',`<table><tr><th>Game</th><th>Model</th></tr>
 <tr><td>CS2 / Apex</td><td>yaw 0.022</td></tr><tr><td>Valorant</td><td>yaw 0.07</td></tr>
-<tr><td>PUBG</td><td>exponential</td></tr><tr><td>Rust</td><td>inverse in sens · DPI · FOV</td></tr></table>`],
+<tr><td>PUBG</td><td>exponential</td></tr><tr><td>Rust</td><td>inverse</td></tr></table>`],
 ['cm360','cm/360',`<div class="formula">cm/360 = 914.4 / (S · DPI · yaw)</div>`],
-['dpi','DPI and eDPI',`<p>The calculator compares both neighbouring grid values by actual cm/360.</p>`],
-['fov','In-game FOV vs Real H/V',`<div class="formula">H = 2·atan( tan(V/2) · aspect )
-V = 2·atan( tan(H/2) / aspect )</div>`],
-['aspect','Aspect ratio',`<p>The monitor is fixed at 16:9.</p>`],
-['resolution','Resolution and levers',`<div class="formula">CS2:      a* = tan(H_target/2) / 0.75
-Valorant: a* = tan(min(H_target,103)/2) / 0.75</div>`],
-['engines','Engine dependence',`<p>Each game exposes a different lever; see the Guide table.</p>`],
-['blackbars','Black Bars',`<p>Bars remove view; resolution is never replaced.</p>`],
-['stretched','Valorant Stretched',`<div class="formula">H = min(103, 2·atan(0.75·aspect))</div>`],
-['methods','Method mathematics',`<div class="formula">θ(q) = atan( q · tan(FOV/2) )
-ratio = θ_source(q) / θ_target(q)</div>`],
-['generation','Resolution generation',`<p>Seven pixel classes, three zones each, slider values included where adjustable. Recommendation is chosen by FOV accuracy first.</p>`],
-['ingame','Built-in game methods',`<p>Each game rescales sensitivity its own way when FOV changes.</p>`],
-['scopes','Scope geometry',`<div class="formula">Apex: native = 1 / magnification
-zoom = (1 / ratio) / native</div>`],
-['axis','Vertical axis',`<div class="formula">geometry: factor = θ(H_ref_16:9, q) / θ(H_actual, q)</div>`],
+['dpi','DPI and eDPI',`<p>Doubling DPI requires halving sensitivity.</p>`],
+['fov','In-game FOV vs Real H/V',`<div class="formula">H = 2·atan( tan(V/2) · aspect )</div>`],
+['aspect','Aspect ratio',`<div class="formula">V_reference = 2·atan( tan(H_target/2) / (16/9) )</div>`],
+['resolution','Resolution and levers',`<div class="formula">Valorant: H = min(103, 2·atan(0.75·aspect))</div>
+<p>Any 16:9 aspect gives exactly 103°, so at a 103° target resolution is quality only and real standard sizes are used.</p>`],
+['engines','Engine dependence',`<p>Each game exposes a different lever.</p>`],
+['blackbars','Black Bars',`<p>Bars remove view.</p>`],
+['stretched','Valorant Stretched',`<div class="formula">aspect ∈ [1.45, 16/9]</div>`],
+['methods','Method mathematics',`<div class="formula">θ(q) = atan( q · tan(FOV/2) )</div>`],
+['generation','Generation and recommendation',`<p>When the FOV already matches, the list is built from <b>real standard sizes</b> grouped into seven quality classes. When exact aspect solving is needed, integer dimensions around the ideal ratio are scanned.</p>
+<div class="formula">recommended = argmin |pixels − source_pixels|
+among err ≤ min_err + 0.05°</div>`],
+['ingame','Built-in game methods',`<p>Each game rescales sensitivity its own way.</p>`],
+['scopes','Scope geometry',`<div class="formula">zoom = (1 / ratio) / native</div>`],
+['axis','Vertical axis',`<div class="formula">factor = θ(H_ref, q) / θ(H_actual, q)</div>`],
 ['vertical','Why vertical is not per-scope',`<p>One vertical setting per game.</p>`],
 ['accuracy','Accuracy formula',`<div class="formula">accuracy = 100 − |actual − ideal| / ideal · 100</div>`],
-['games','Game specifics',`<h4>Apex</h4><p>Slider 70–110, no vertical setting, seven optics with separate multipliers.</p>`],
-['glossary','Glossary',`<table><tr><td><b>Tolerance</b></td><td>1° — the threshold below which resolution stays untouched</td></tr></table>`]
+['games','Game specifics',`<h4>Valorant</h4><p>103° cap; standard 16:9 at a 103° target.</p>`],
+['glossary','Glossary',`<table><tr><td><b>Tolerance</b></td><td>1°</td></tr></table>`]
 ]};
   return lang==='en'?EN:RU;
 }
@@ -1991,6 +1999,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   $('target-hfov').addEventListener('input',()=>{
     const v=Number($('target-hfov').value);
     $('target-hfov').classList.toggle('error',!(Number.isInteger(v)&&v>=60&&v<=135));
+    updateTargetV();
     refReady=false;hasSavedConfig=false;
     calStates().forEach(g=>{g.options=[];g.quality=null;g.plan=null;});
     markStale();refreshReadouts();scheduleSide();
@@ -2038,7 +2047,6 @@ document.addEventListener('DOMContentLoaded',()=>{
   $('cfg-search').addEventListener('input',renderConfigs);
   $('cfg-game-filter').addEventListener('change',renderConfigs);
   $('cfg-sort').addEventListener('change',renderConfigs);
-  document.querySelectorAll('[data-soon]').forEach(b=>b.addEventListener('click',()=>toast(t('soon'))));
   let syncing=false;
   document.addEventListener('scroll',e=>{
     if(!e.target.classList?.contains('hscroll')||syncing)return;
