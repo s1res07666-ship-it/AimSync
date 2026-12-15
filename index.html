@@ -103,7 +103,7 @@
           <p class="section-sub" data-i18n="gamesSub"></p></div>
         <button class="btn btn-primary" id="add-game-btn">+ <span data-i18n="addGame"></span></button>
       </div>
-      <div class="stale-banner" id="stale-banner"></div>
+      <div class="stale-banner" id="stale-banner" role="status" aria-live="polite"></div>
       <div class="hscroll" id="games-scroll"><div class="cards" id="games-grid"></div></div>
     </section>
 
@@ -226,7 +226,7 @@
   <button class="btn btn-ghost btn-sm" id="help-go-theory">📚 <span data-i18n="tabTheory"></span></button>
 </div>
 
-<div class="toast" id="toast"><span id="toast-text"></span><button id="toast-close">✕</button></div>
+<div class="toast" id="toast" role="status" aria-live="polite"><span id="toast-text"></span><button id="toast-close">✕</button></div>
 
 <footer class="app-footer">
   <div class="footer-inner">
