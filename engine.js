@@ -1926,7 +1926,7 @@ function applyImport(){
 const CONFIGS=[
   {nick:'skinpi',cat:'streamer',pinned:true,king:true,game:'cs2',
    sens:1.32,dpi:800,fov:90,resW:1280,resH:960,
-   advanced:[{label:'Zoom',value:1}]},
+   advanced:[{label:'Zoom sens',value:1}]},
   {nick:'skinpi',cat:'streamer',pinned:true,king:true,game:'pubg',
    sens:35,dpi:800,fov:100,resW:1728,resH:1080,
    advanced:[
