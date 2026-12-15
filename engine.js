@@ -30,7 +30,7 @@ exportTitle:"Экспорт конфигурации",exportDesc:"Готовые
 exportEmpty:"Нажми «Синхронизировать», затем «Сохранить в конфиг».",exportShow:"Показать конфиг",exportHide:"Скрыть конфиг",
 readyTitle:"Всё готово к синхронизации",readySub:"Результаты появятся в каждой карточке после расчёта.",
 sync:"Синхронизировать",saveToConfig:"Сохранить в конфиг",enterHint:"Enter — синхронизировать",delHint:"Del — сбросить",reset:"Сбросить настройки",
-source:"Источник",target:"Цель",main:"МЕЙН",reference:"REFERENCE",refTitle:"Источник FOV Sync",
+source:"Источник",target:"Цель",main:"MAIN",reference:"REFERENCE",refTitle:"Источник FOV Sync",
 selectGame:"Игра",sensitivity:"Чувствительность",result:"Результат чувствительности",dpi:"DPI мыши",
 resMode:"Тип отображения",resolution:"Разрешение",finalRes:"Итоговое разрешение",fov:"Внутриигровой FOV",finalFov:"Итоговый FOV",
 bb:"Чёрные полосы",fullscreen:"Полноэкранный режим",stretched:"Stretched",
