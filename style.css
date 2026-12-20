@@ -252,16 +252,24 @@ input.range-bad{color:var(--error)!important;font-weight:600}
 @keyframes flash{0%{box-shadow:0 0 0 0 rgba(74,222,128,.5)}100%{box-shadow:0 0 0 14px transparent}}
 
 .dd{position:relative}
-.dd-input{cursor:pointer!important}
+.dd-input{cursor:pointer!important;padding-right:30px!important}
+.dd::after{content:'▾';position:absolute;right:11px;top:50%;transform:translateY(-50%);color:var(--dim);
+  font-size:11px;pointer-events:none;transition:.16s}
+.dd.open::after{color:var(--accent);transform:translateY(-50%) rotate(180deg)}
 .dd-list{display:none;position:absolute;top:calc(100% + 4px);left:0;right:0;background:var(--card);border:1px solid var(--border2);
-  border-radius:var(--r-sm);max-height:320px;overflow-y:auto;z-index:60;box-shadow:0 10px 28px rgba(0,0,0,.45)}
+  border-radius:var(--r-sm);max-height:320px;overflow-y:auto;overscroll-behavior:contain;z-index:80;
+  box-shadow:0 12px 30px rgba(0,0,0,.5);touch-action:manipulation;-webkit-user-select:none;user-select:none}
 .dd-list.active{display:block}
-.dd-item{padding:8px 12px;cursor:pointer;font-size:12px;transition:background .12s;line-height:1.4}
-.dd-item:hover,.dd-item.active{background:var(--hover)}
-.dd-item.active{box-shadow:inset 3px 0 0 var(--cyan)}
+.dd-item{padding:9px 12px;cursor:pointer;font-size:12.5px;transition:background .12s;line-height:1.4;
+  border-left:3px solid transparent}
+.dd-item:hover{background:var(--hover)}
+.dd-item.active{background:var(--hover);border-left-color:var(--cyan)}
+.dd-item[aria-selected="true"]{color:var(--accent);font-weight:600}
 .dd-item.rec{color:var(--gold)}
-.dd-group{padding:7px 12px 4px;font-size:10px;font-weight:700;color:var(--dim);text-transform:uppercase;letter-spacing:.08em;
-  background:var(--input);cursor:default;position:sticky;top:0}
+.dd-empty{padding:10px 12px;font-size:12px;color:var(--dim);font-style:italic}
+.dd-group{padding:8px 12px 5px;font-size:10px;font-weight:800;color:var(--dim);text-transform:uppercase;letter-spacing:.08em;
+  background:var(--input);cursor:default;position:sticky;top:0;border-top:1px solid var(--border)}
+.dd-group:first-child{border-top:none}
 
 .addons{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
 .addon{background:var(--panel);border:1px solid var(--border);border-radius:var(--r);padding:18px;transition:.2s}
@@ -466,6 +474,7 @@ textarea{font-family:'SF Mono',ui-monospace,Consolas,monospace;resize:vertical;m
   .actions-btns .btn{width:100%}
   .hints-btn span[data-i18n]{display:none}
   .cfg-grid{grid-template-columns:1fr}
+  .dd-list{max-height:240px}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
